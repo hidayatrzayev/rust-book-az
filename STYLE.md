@@ -20,7 +20,7 @@
 - **Titul səhifəsi və ön söz** (`title-page.md`, `foreword.md`) texniki mətn deyil: orada heç bir terminə mötərizə yazılmır.
 - **Rust-a məxsus terminlər və varlıqlar ingiliscə qalır, Azərbaycanca qarşılığı mötərizədə verilir** (hər fəsildə ilk işlənmədə): *borrow checker (borc yoxlayıcısı)*, *mutable (dəyişə bilən)*. Ümumi proqramlaşdırma terminləri isə Azərbaycanca yazılır, ingiliscəsi mötərizədə: *funksiya (function)*. Hansı terminin hansı qrupa aid olduğunu `GLOSSARY.md` göstərir (`—saxlanılır— (söz)`).
 - Tərcümə olunmayan Rust terminləri (`—saxlanılır—`) ingiliscə qalır, Azərbaycan şəkilçiləri **defislə** yazılır: *trait-in*, *crate-ə*, *enum-lar*. Şəkilçi sözün **ingiliscə tələffüzünə** görə seçilir: *crate-i* ("kreyt"), *future-lər* ("fyuçer").
-- **İngiliscə terminlər mətndə kursivlə** yazılır: ingiliscə saxlanılan terminlər (*trait*, *crate*, *build*…), sadə söz kimi yazılmış açar sözlər (*async*, *await*) və *developer*, *production*, *legacy* kimi ingilis sözləri. Kursiv yalnız sözün özünü əhatə edir, şəkilçi defisdən sonra düz yazılır: *trait*-lər, *developer*-lərin. Mötərizədəki ingiliscə qarşılıqlar (*kod revyusu (code review)*), xüsusi adlar (Rust, Cargo, Git, Linux, Ferris, IDE, API), başlıqlar və kod (`match`) kursivlə yazılmır.
+- **İngiliscə terminlər mətndə kursivlə** yazılır: ingiliscə saxlanılan terminlər (*trait*, *crate*, *build*…), sadə söz kimi yazılmış açar sözlər (*async*, *await*) və *developer*, *production*, *legacy* kimi ingilis sözləri. Kursiv yalnız sözün özünü əhatə edir, şəkilçi defisdən sonra düz yazılır: *trait*-lər, *developer*-lərin. Mötərizədəki ingiliscə qarşılıqlar (*kod revyusu (code review)*) kursivlə yazılmır; istisna: söz kimi danışılan ingilis sözü mötərizədə də kursivdir (`Rust-çılarla (*Rustacean*, özümüzə verdiyimiz zarafatyana ləqəb)`). Xüsusi adlar (Rust, Cargo, Git, Linux, Ferris, IDE, API), başlıqlar və kod (`match`) kursivlə yazılmır.
 - Terminin Azərbaycanca şəkilçi aldığı hallarda (*sahibliyin*, *dəyişənə*) lüğət formasından istifadə edilir.
 
 ## Toxunulmaz hissələr
@@ -34,7 +34,7 @@ Heç vaxt dəyişdirilmir:
 - `<!-- ignore -->` işarələri və `<a id="..."></a>` köhnə başlıq lövbərləri;
 - `// ANCHOR:` / `// ANCHOR_END:` sətirləri və `output.txt` faylları.
 
-Kompilyatorun çıxışı və xəta mesajları kod bloklarında **ingiliscə** qalır (oxucu öz ekranında məhz bunu görəcək); onları izah edən mətn tərcümə olunur.
+Kompilyatorun və komandaların ekrana çıxardığı mətn, o cümlədən xəta mesajları, kod bloklarında **ingiliscə** qalır (oxucu öz ekranında məhz bunu görəcək); onları izah edən mətn tərcümə olunur.
 
 ## Qeydlər
 
@@ -79,7 +79,7 @@ Rəsmi normativ mənbə (AMEA-nın *Azərbaycan dilinin orfoqrafiya qaydaları*,
 **İngiliscə qarşılıqlar**
 - Mötərizə yalnız texniki terminlərə; gündəlik sözlərə (`[gündəlik]`) yox; titul səhifəsi və ön sözdə heç yox.
 - Birləşmədə Azərbaycanca əvvəl, ingiliscə terminin içində: *açıq (public) proqramlaşdırma interfeysi*, *daxili (embedded) qurğular*, *asılılıq (dependency) meneceri*.
-- Açılmış ingilis abreviaturaları böyük hərflə: *(Integrated Development Environment, IDE)*, *(Application Programming Interface, API)*.
+- Açılmış ingilis abreviaturaları böyük hərflə: *(Integrated Development Environment, IDE)*, *(Application Programming Interface, API)*. Tam ad bütün kitabda yalnız bir dəfə, ilk işləndiyi yerdə yazılır; sonrakı fəsillərdə mötərizədə yalnız abreviatura: *proqramlaşdırma interfeysi (API)*.
 - Mətndəki ingilis terminləri kursivlə, yalnız söz: *trait*-lər; şəkilçi tələffüzə görə (*future*-lər, *closure*-lar — sonuncu insan qərarı).
 - Vurğu kursivi Azərbaycan cümləsinin məntiqi vurğusuna düşür: *proqramlaşdırmanın _nə_ olduğu*.
 
@@ -100,7 +100,7 @@ Kod nümunələrindəki şərhlər (`//`, `///`, `//!`, `/* */`) **tərcümə ol
 - Technical terms only from `GLOSSARY.md`; new term → propose a row, never invent silently.
 - General terms: Azerbaijani first, English in parentheses on first use per chapter. Rust-specific terms (borrow checker, ownership, mutable…): English kept, Azerbaijani gloss in parentheses on first use; later uses English only.
 - Everyday words (tagged `[gündəlik]` in the glossary's note column) never get English in parentheses; the title page and foreword get no parentheses at all.
-- English terms in prose are italic, word only, suffix upright after the hyphen (*trait*-lər, *developer*-lərin); not English in parentheses, names (Rust, Cargo, Git, IDE, API), headings or code.
+- English terms in prose are italic, word only, suffix upright after the hyphen (*trait*-lər, *developer*-lərin); not English glosses in parentheses (except an English word discussed as a word, e.g. the nickname *Rustacean*), names (Rust, Cargo, Git, IDE, API), headings or code.
 - Terms kept in English take hyphenated suffixes (*trait-in*, *crate-ə*), chosen by the English pronunciation (*crate-i*, *future-lər*).
 - Never touch code, inline code, directives, `<Listing>` attributes (only `caption` text is translated), link targets (only `#anchor` follows translated headings), `<!-- ignore -->`, ANCHOR lines, `output.txt`.
 - Notes: `> Note: ` becomes exactly `> Qeyd: ` (rendered as a note box by `tools/az_note.py`).

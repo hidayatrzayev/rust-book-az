@@ -1,8 +1,8 @@
 ## Quraşdırma
 
-İlk addım Rust-ı quraşdırmaqdır. Rust-ı `rustup` vasitəsilə yükləyəcəyik; bu, Rust versiyalarını və əlaqəli alətləri idarə etmək üçün
-komanda sətri (command line) alətidir. Yükləmə üçün internet bağlantısı
-lazımdır.
+İlk addım Rust-ı quraşdırmaqdır. Onu `rustup` vasitəsilə yükləyəcəyik. `rustup`
+Rust versiyalarını və əlaqəli alətləri idarə edən komanda sətri (command line)
+alətidir. Yükləmə üçün internet bağlantısı lazımdır.
 
 > Qeyd: Hər hansı səbəbdən `rustup`-dan istifadə etmək istəmirsinizsə, başqa
 > seçimlər üçün [Rust-ın digər quraşdırma üsulları səhifəsinə][otherinstall]
@@ -10,7 +10,7 @@ lazımdır.
 
 Aşağıdakı addımlar Rust kompilyatorunun ən son stabil
 versiyasını quraşdırır. Rust-ın stabillik zəmanətləri sayəsində kitabdakı kompilyasiya olunan bütün
-nümunələr Rust-ın daha yeni versiyalarında da kompilyasiya olunacaq. Çıxış versiyadan
+nümunələr Rust-ın daha yeni versiyalarında da kompilyasiya olunacaq. Terminalda görəcəkləriniz versiyadan
 versiyaya bir qədər fərqlənə bilər, çünki Rust xəta mesajlarını
 və xəbərdarlıqları tez-tez təkmilləşdirir. Başqa sözlə, bu addımlarla
 quraşdırdığınız Rust-ın istənilən daha yeni, stabil versiyası bu kitabın
@@ -21,13 +21,13 @@ məzmunu ilə gözlənildiyi kimi işləməlidir.
 > Bu fəsildə və bütün kitab boyu terminalda işlədilən bəzi komandaları
 > göstərəcəyik. Terminala daxil etməli olduğunuz komandaların hamısı `$` ilə
 > başlayır. `$` simvolunu yazmağa ehtiyac yoxdur; bu, hər komandanın başlanğıcını
-> göstərən komanda sətri *prompt*-udur. `$` ilə başlamayanlar adətən əvvəlki
-> komandanın çıxışını göstərir. Bundan əlavə, PowerShell-ə aid nümunələrdə `$`
+> göstərən komanda sətri *prompt*-udur. `$` ilə başlamayan sətirlər adətən əvvəlki
+> komandanın ekrana çıxardığı mətni göstərir. Bundan əlavə, PowerShell-ə aid nümunələrdə `$`
 > əvəzinə `>` işlədiləcək.
 
 ### Linux və ya macOS-da `rustup`-ın quraşdırılması
 
-Linux və ya macOS istifadə edirsinizsə, terminal açın və aşağıdakı komandanı
+Linux və ya macOS istifadə edirsinizsə, terminalı açın və aşağıdakı komandanı
 daxil edin:
 
 ```console
@@ -46,8 +46,8 @@ Sizə həmçinin _linker_ lazım olacaq — bu, Rust-ın kompilyasiya nəticəl�
 faylda birləşdirmək üçün istifadə etdiyi proqramdır. Çox güman ki, o, sizdə
 artıq var. *Linker* xətaları alırsınızsa, C kompilyatoru
 quraşdırmalısınız; onun tərkibində adətən *linker* də olur. C kompilyatoru həm də ona
-görə faydalıdır ki, bəzi geniş yayılmış Rust paketləri (packages) C kodundan
-asılıdır və C kompilyatoru tələb edir.
+görə faydalıdır ki, bəzi geniş yayılmış Rust paketləri C kodundan
+asılıdır və onu tələb edir.
 
 macOS-da C kompilyatorunu bu komandanı işə salmaqla əldə edə bilərsiniz:
 
@@ -63,7 +63,7 @@ Ubuntu istifadə edirsinizsə, `build-essential` paketini quraşdıra bilərsini
 Windows-da [https://www.rust-lang.org/tools/install][install]<!-- ignore
 --> ünvanına keçin və Rust-ın quraşdırılması üçün təlimatlara əməl edin.
 Quraşdırmanın müəyyən mərhələsində sizdən Visual Studio quraşdırmaq istəniləcək.
-O, proqramları kompilyasiya etmək üçün lazım olan *linker*-i və yerli
+O, proqramları kompilyasiya etmək üçün lazım olan *linker*-i və nativ
 kitabxanaları təmin edir. Bu addımla bağlı əlavə köməyə ehtiyacınız
 varsa,
 [https://rust-lang.github.io/rustup/installation/windows-msvc.html][msvc]<!--
@@ -75,14 +75,15 @@ etməli olduğunuzu izah edəcəyik.
 
 ### Problemlərin aradan qaldırılması
 
-Rust-ın düzgün quraşdırılıb-quraşdırılmadığını yoxlamaq üçün *shell* açın və
+Rust-ın düzgün quraşdırılıb-quraşdırılmadığını yoxlamaq üçün *shell*-i açın və
 bunu daxil edin:
 
 ```console
 $ rustc --version
 ```
 
-Çıxmış ən son stabil versiyanın versiya nömrəsini, commit heşini və commit tarixini aşağıdakı formatda görməlisiniz:
+Ən son stabil versiyanın nömrəsini, commit heşini və commit tarixini aşağıdakı
+formatda görməlisiniz:
 
 ```text
 rustc x.y.z (abcabcabc yyyy-mm-dd)
@@ -111,7 +112,7 @@ $ echo $PATH
 ```
 
 Hər şey düzgündürsə və Rust yenə də işləmirsə, kömək ala biləcəyiniz bir sıra
-yerlər var. Digər Rust-çılarla (Rustacean, özümüzə verdiyimiz zarafatyana ləqəb) necə
+yerlər var. Digər Rust-çılarla (*Rustacean*, özümüzə verdiyimiz zarafatyana ləqəb) necə
 əlaqə saxlamağı [icma səhifəsindən][community] öyrənin.
 
 ### Yeniləmə və silmə
@@ -142,7 +143,7 @@ oflayn oxuya biləsiniz. Lokal dokumentasiyanı brauzerinizdə açmaq
 
 Standart kitabxanadakı hər hansı tipin və ya funksiyanın nə etdiyinə, yaxud
 ondan necə istifadə edəcəyinizə əmin deyilsinizsə, cavabı proqramlaşdırma
-interfeysinin (Application Programming Interface, API) dokumentasiyasında tapa
+interfeysinin (API) dokumentasiyasında tapa
 bilərsiniz!
 
 <!-- Old headings. Do not remove or links may break. -->
@@ -152,8 +153,8 @@ bilərsiniz!
 
 Rust kodu yazmaq üçün hansı alətlərdən istifadə etdiyinizin bu kitab üçün
 fərqi yoxdur. Demək olar ki, istənilən mətn redaktoru işinizi
-görəcək! Bununla belə, bir çox mətn redaktorlarında və inteqrasiya olunmuş
-inkişaf mühitlərində (Integrated Development Environments, IDEs) daxili Rust
+görəcək! Bununla belə, bir çox mətn redaktorunda və inteqrasiya olunmuş
+inkişaf mühitində (IDE) daxili Rust
 dəstəyi var. Bir çox redaktor və IDE-nin kifayət qədər aktual siyahısını həmişə
 Rust veb saytındakı [alətlər səhifəsində][tools] tapa bilərsiniz.
 
@@ -180,12 +181,11 @@ $ cd get-dependencies
 $ cargo add rand@0.10.1 trpl@0.2.0
 ```
 
-Bu, həmin paketlərin yüklənmiş fayllarını keşləyəcək, beləliklə onları
-sonra yenidən yükləməyə ehtiyac olmayacaq. Bu komandanı işə saldıqdan sonra
-`get-dependencies` direktoriyasını saxlamağa ehtiyac yoxdur. Bu
-komandanı işə salmısınızsa, kitabın qalan hissəsində bütün `cargo` komandaları
-ilə `--offline` *flag*-indən (bayraq) istifadə edə bilərsiniz; onda şəbəkəyə qoşulmağa cəhd etmək əvəzinə bu keşlənmiş versiyalar istifadə
-olunacaq.
+Bu komandalar həmin paketləri yükləyib keşləyəcək, sonra onları yenidən
+yükləməli olmayacaqsınız. Bundan sonra `get-dependencies` direktoriyasını
+saxlamağa ehtiyac yoxdur. Kitabın qalan hissəsində bütün `cargo` komandaları ilə
+`--offline` *flag*-indən (bayraq) istifadə edə bilərsiniz: onda Cargo şəbəkəyə
+qoşulmağa cəhd etmək əvəzinə keşlənmiş versiyalardan istifadə edəcək.
 
 [otherinstall]: https://forge.rust-lang.org/infra/other-installation-methods.html
 [install]: https://www.rust-lang.org/tools/install

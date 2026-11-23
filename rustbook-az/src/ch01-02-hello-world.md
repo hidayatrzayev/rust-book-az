@@ -1,7 +1,7 @@
 ## Hello, World!
 
 Rust-ı quraşdırdığınıza görə ilk Rust proqramınızı yazmağın vaxtıdır. Yeni dil
-öyrənərkən ekrana `Hello, world!` mətnini çap edən kiçik proqram yazmaq
+öyrənərkən ekrana `Hello, world!` mətnini çıxaran kiçik proqram yazmaq
 ənənədir, ona görə biz də burada eyni şeyi edəcəyik!
 
 > Qeyd: Bu kitab komanda sətri ilə ilkin tanışlığınızın olduğunu güman edir.
@@ -58,7 +58,7 @@ Məsələn, _helloworld.rs_ əvəzinə _hello_world.rs_ yazın.
 İndi yenicə yaratdığınız _main.rs_ faylını açın və Listing 1-1-dəki kodu daxil
 edin.
 
-<Listing number="1-1" file-name="main.rs" caption="`Hello, world!` çap edən proqram">
+<Listing number="1-1" file-name="main.rs" caption="Ekrana `Hello, world!` çıxaran proqram">
 
 ```rust
 fn main() {
@@ -86,13 +86,13 @@ Windows-da `./main` əvəzinə `.\main` komandasını daxil edin:
 Hello, world!
 ```
 
-Əməliyyat sisteminizdən asılı olmayaraq, terminalda
-`Hello, world!` sətri (string) çap olunmalıdır. Bu çıxışı görmürsünüzsə, kömək almaq
+Əməliyyat sisteminizdən asılı olmayaraq, terminala
+`Hello, world!` sətri (string) çıxmalıdır. Bu mətni görmürsünüzsə, kömək almaq
 üçün Quraşdırma bölməsinin
 [“Problemlərin aradan qaldırılması”][troubleshooting]<!-- ignore --> hissəsinə
 qayıdın.
 
-`Hello, world!` çap olundusa, təbrik edirik! Siz rəsmi olaraq Rust proqramı
+Ekrana `Hello, world!` çıxdısa, təbrik edirik! Siz rəsmi olaraq Rust proqramı
 yazdınız. Bu, sizi Rust proqramçısı edir — xoş gəlmisiniz!
 
 <!-- Old headings. Do not remove or links may break. -->
@@ -133,7 +133,7 @@ boşluq qoyaraq yerləşdirmək yaxşı üslub sayılır.
 println!("Hello, world!");
 ```
 
-Bu sətir bu kiçik proqramdakı bütün işi görür: ekrana mətn çap edir. Burada
+Bu sətir bu kiçik proqramdakı bütün işi görür: ekrana mətn çıxarır. Burada
 diqqət etməli olduğunuz üç vacib təfərrüat var.
 
 Birincisi, `println!` Rust makrosunu çağırır. Əgər o, funksiya
@@ -144,7 +144,7 @@ edəcəyik. Hələlik bilməyiniz kifayətdir ki, `!` işarəsi adi funksiya əv
 makro çağırdığınızı bildirir və makrolar həmişə funksiyalarla eyni qaydalara
 əməl etmir.
 
-İkincisi, `"Hello, world!"` sətrini görürsünüz. Bu sətri `println!`-ə arqument kimi ötürürük və sətir ekrana çap olunur.
+İkincisi, `"Hello, world!"` sətrini görürsünüz. Bu sətri `println!`-ə arqument kimi ötürürük və sətir ekrana çıxarılır.
 
 Üçüncüsü, sətri nöqtəli vergüllə, yəni `;` ilə bitiririk; bu,
 ifadənin bitdiyini və növbətinin başlamağa hazır olduğunu
@@ -200,7 +200,7 @@ $ ./main # or .\main on Windows
 
 _main.rs_ faylınız “Hello, world!” proqramınızdırsa, bu komanda terminalınıza
 `Hello,
-world!` çap edir.
+world!` çıxarır.
 
 Ruby, Python və ya JavaScript kimi dinamik proqramlaşdırma dili ilə daha çox tanışsınızsa, proqramı ayrı addımlarla kompilyasiya edib
 işə salmağa öyrəşməmiş ola bilərsiniz. Rust _əvvəlcədən kompilyasiya olunan_

@@ -139,7 +139,7 @@ $ ./target/debug/hello_cargo # or .\target\debug\hello_cargo.exe on Windows
 Hello, world!
 ```
 
-Hər şey qaydasındadırsa, terminalda `Hello, world!` çap olunmalıdır. `cargo
+Hər şey qaydasındadırsa, terminala `Hello, world!` çıxmalıdır. `cargo
 build` komandasını ilk dəfə işə salmaq Cargo-nun kök səviyyədə yeni fayl
 yaratmasına da səbəb olur: _Cargo.lock_. Bu fayl layihənizdəki asılılıqların
 dəqiq versiyalarını izləyir. Bu layihənin asılılıqları yoxdur, ona görə də fayl
@@ -163,9 +163,9 @@ saxlamaqdan daha rahatdır, ona görə də *developer*-lərin çoxu `cargo
 run` istifadə edir.
 
 Diqqət edin ki, bu dəfə Cargo-nun `hello_cargo`-nu kompilyasiya etdiyini
-göstərən çıxış görmədik. Cargo faylların dəyişmədiyini müəyyən etdi, ona görə
+bildirən mesajı görmədik. Cargo faylların dəyişmədiyini müəyyən etdi, ona görə
 yenidən *build* etmədi, sadəcə binar faylı işə saldı. Mənbə kodunuzu dəyişsəydiniz,
-Cargo layihəni işə salmazdan əvvəl yenidən *build* edərdi və siz bu çıxışı
+Cargo layihəni işə salmazdan əvvəl yenidən *build* edərdi və terminalda bunu
 görərdiniz:
 
 ```console

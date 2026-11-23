@@ -17,8 +17,8 @@ faylı `KÖHNƏLİB` kimi göstərir.
 | appendix-06-translation.md | başlanmayıb | 6818718c6b3cabc1ef6b06b2272632e12462162d |
 | appendix-07-nightly-rust.md | başlanmayıb | af415fc6c8a6823dfb4595074f27d5a3e9e2fe49 |
 | ch00-00-introduction.md | yoxlanılıb | 112ceaedfa51d79327e33057c9806d0ea370004a |
-| ch01-00-getting-started.md | qaralama | 3a30e4c1fbe641afc066b3af9eb01dcdf5ed8b24 |
-| ch01-01-installation.md | qaralama | 694f77579a5acd597f78a697a70a5a043e15ff62 |
+| ch01-00-getting-started.md | yoxlanılıb | 3a30e4c1fbe641afc066b3af9eb01dcdf5ed8b24 |
+| ch01-01-installation.md | yoxlanılıb | 694f77579a5acd597f78a697a70a5a043e15ff62 |
 | ch01-02-hello-world.md | qaralama | d46785983db2d2f94ca3d571db2cfbad0f5ad3e6 |
 | ch01-03-hello-cargo.md | qaralama | 369386fefd1138cbdf50ae628bae1ffc4ffce669 |
 | ch02-00-guessing-game-tutorial.md | başlanmayıb | 8cc0cb138998ee0502504ca1247b51de9161197c |

@@ -13,6 +13,7 @@ Hər ingilis texniki termininin **bir** Azərbaycanca qarşılığı var və bü
 - Kod bloklarında, sətirdaxili kodda və Rust açar sözlərində heç nə dəyişdirilmir.
 - `Qeyd` sütununda qeyri-müəyyən yerlər və alternativlər göstərilir.
 - Qeyddə **`[gündəlik]`** işarəsi: gündəlik sözdür, ilk işlənmədə də ingiliscə mötərizə yazılmır (*quraşdırmaq*, *brauzer*).
+- Qeyddə **`[çoxmənalı]`** işarəsi: Azərbaycanca sözün başqa adi mənası da var (*sətir* = string / line). `tools/glossary.py` mənaları ayıra bilmədiyi üçün ilk işlənmə qaydasını yoxlamır; ingiliscə mötərizə termin mənasında ilk işlənmədə əl ilə yazılır.
 
 | English | Azərbaycanca | Qeyd | Status |
 | ------- | ------------ | ---- | ------ |
@@ -40,7 +41,7 @@ Hər ingilis texniki termininin **bir** Azərbaycanca qarşılığı var və bü
 | mutable reference | —saxlanılır— (dəyişə bilən istinad) | Rust-a məxsus; *mutable (dəyişə bilən)* ilə uyğundur. | təsdiqlənib |
 | dangling reference | —saxlanılır— (boşda qalan istinad) | Rust-a məxsus: *dangling reference (boşda qalan istinad)*. Boşalmış yaddaşa işarə edən istinad. | təsdiqlənib |
 | slice | dilim | Python-un Azərbaycanca sənədlərindəki "dilimləmə" ilə üst-üstə düşür. | təsdiqlənib |
-| string | sətir | `String` və `&str` tipləri kodda olduğu kimi qalır. | təsdiqlənib |
+| string | sətir | [çoxmənalı] `String` və `&str` tipləri kodda olduğu kimi qalır. Mətndə *sətir* həm də “kod/mətn sətri” (line) deməkdir; məna kontekstdən aydın olur. String mənasında fəsildə ilk işlənmədə *sətir (string)* əl ilə yazılır. | təsdiqlənib |
 | struct | struktur | `struct` açar sözü kodda qalır. | təsdiqlənib |
 | field | sahə | Struktur sahəsi. | təsdiqlənib |
 | method | metod | [gündəlik] | təsdiqlənib |
@@ -51,9 +52,9 @@ Hər ingilis texniki termininin **bir** Azərbaycanca qarşılığı var və bü
 | pattern matching | şablon uyğunlaşdırılması | *şablon* (pattern) sözü ilə uyğundur. | təsdiqlənib |
 | match | —saxlanılır— | `match` açar sözü: *match ifadəsi*. | təsdiqlənib |
 | crate | —saxlanılır— | Dizayn sənədində nümunə kimi göstərilib: *crate-ə*. | təsdiqlənib |
-| package | paket | Cargo paketi. | təsdiqlənib |
+| package | paket | [gündəlik] Cargo paketi. Hamıya tanış söz olduğu üçün ingiliscə mötərizə yazılmır. | təsdiqlənib |
 | module | modul | [gündəlik] | təsdiqlənib |
-| path | yol | Modul yolu. Fayl yolu da *yol*-dur; kontekstdən aydın olur. | təsdiqlənib |
+| path | yol | [çoxmənalı] Modul yolu. Fayl yolu da *yol*-dur; kontekstdən aydın olur. Mətndə *yol* adi mənada da işlənir (*hər yolun bir başlanğıcı var*); path mənasında fəsildə ilk işlənmədə *yol (path)* əl ilə yazılır. | təsdiqlənib |
 | scope | əhatə dairəsi | Alternativ: *görünmə sahəsi*. *sahə* (field) ilə qarışmasın deyə seçilməyib. | təsdiqlənib |
 | vector | vektor | [gündəlik] `Vec<T>`. | təsdiqlənib |
 | hash map | heş cədvəli | `HashMap<K, V>`. Alternativ: ingiliscə saxlamaq. | təsdiqlənib |
@@ -113,7 +114,7 @@ Hər ingilis texniki termininin **bir** Azərbaycanca qarşılığı var və bü
 | concurrency | —saxlanılır— (eyni vaxtlılıq) | Proqramçılara tanış termindir; lazım olduqda kontekstdə izah edilir: *concurrency-ni*, *concurrent proqramlaşdırma*. 16-cı fəsildə *paralellik* (parallelism) ilə fərqləndirilir. | təsdiqlənib |
 | parallelism | paralellik | [gündəlik] *concurrency*-dən fərqli anlayışdır. | təsdiqlənib |
 | standard library | standart kitabxana | [gündəlik] | təsdiqlənib |
-| application programming interface (API) | proqramlaşdırma interfeysi (API) | İlk dəfədən sonra sadəcə *API*. | təsdiqlənib |
+| application programming interface (API) | proqramlaşdırma interfeysi (API) | Tam ingiliscə ad *(Application Programming Interface, API)* bütün kitabda yalnız bir dəfə, ilk işləndiyi yerdə (Giriş). Sonrakı fəsillərdə ilk işlənmədə *proqramlaşdırma interfeysi (API)*, sonra sadəcə *API*. | təsdiqlənib |
 | integrated development environment (IDE) | inteqrasiya olunmuş inkişaf mühiti (IDE) | İlk dəfədən sonra sadəcə *IDE*. | təsdiqlənib |
 | shell | —saxlanılır— | *shell-də*. Kitab *terminal* və *shell* sözlərini yanaşı işlədir; *terminal* yazılışı eynidir. | təsdiqlənib |
 | linker | —saxlanılır— | Alternativ: *əlaqələndirici* (akademik səslənir). | təsdiqlənib |
@@ -146,6 +147,8 @@ Hər ingilis texniki termininin **bir** Azərbaycanca qarşılığı var və bü
 | derivable trait | derive edilə bilən trait | `#[derive]` atributu ilə. | təsdiqlənib |
 | ahead-of-time compiled | əvvəlcədən kompilyasiya olunan | | təsdiqlənib |
 | cache | keş | [gündəlik] | təsdiqlənib |
+| native | nativ | [gündəlik] *nativ kitabxanalar* (native libraries), *nativ kod*. *yerli* işlədilmir: *lokal* (local) kimi səslənir. | təsdiqlənib |
+| print | ekrana çıxarmaq | [gündəlik] Proqramçıların danışıq dili: *ekrana mətn çıxarır*, *sətir ekrana çıxarılır*; obyektsiz: *terminala `Hello, world!` çıxmalıdır*. Kontekst aydındırsa sadəcə *çıxarmaq*. *çap etmək* yalnız kağız/nəşr mənasındadır (*çap və elektron formatda*). `println!` kodda qalır. | təsdiqlənib |
 
 ## Yeni təkliflər 2: 1-ci fəsil üçün əlavə terminlər (Task 9)
 
@@ -160,7 +163,7 @@ Hər ingilis texniki termininin **bir** Azərbaycanca qarşılığı var və bü
 | script | skript | [gündəlik] | təsdiqlənib |
 | text editor | mətn redaktoru | [gündəlik] | təsdiqlənib |
 | configuration | konfiqurasiya | [gündəlik] *konfiqurasiya faylı*. | təsdiqlənib |
-| output | çıxış | [gündəlik] Proqramın/komandanın çıxışı. STYLE.md-də artıq işlədilib. | təsdiqlənib |
+| output | —saxlanılır— | Mətndə mümkün olduqda təsviri ifadə ilə verilir: *terminalda görəcəyiniz mətn*, *komandanın ekrana çıxardığı mətn*, *bu mətni görmürsünüzsə*. Texniki mənada ingiliscə qalır: *standard output* → *standart output*; şəkilçi tələffüzə görə ("autput"): *output*-u, *output*-a. *çıxış* işlədilmir, çünki *exit code* → *çıxış kodu* ilə qarışır. | təsdiqlənib |
 | prompt | —saxlanılır— | Komanda sətri prompt-u (`$`). Alternativ: *dəvət*. | təsdiqlənib |
 | file extension | fayl genişlənməsi | [gündəlik] Konkret genişlənmədən danışarkən: *.rs genişlənməsi*, *.rs genişlənməli fayl*. | təsdiqlənib |
 | home directory | ev direktoriyası | [gündəlik] | təsdiqlənib |

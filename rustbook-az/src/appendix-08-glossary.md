@@ -31,7 +31,6 @@ Bu əlavə kitabda işlənən texniki terminlərin Azərbaycanca və ingiliscə 
 | commit heşi | commit hash |
 | concurrency (eyni vaxtlılıq) *(ingiliscə qalır)* | concurrency |
 | crate *(ingiliscə qalır)* | crate |
-| çıxış | output |
 | çoxaxınlı | multithreaded |
 | daxili (embedded) qurğu | embedded device |
 | dangling reference (boşda qalan istinad) *(ingiliscə qalır)* | dangling reference |
@@ -48,6 +47,7 @@ Bu əlavə kitabda işlənən texniki terminlərin Azərbaycanca və ingiliscə 
 | dövr | loop |
 | drop | drop |
 | ekosistem | ecosystem |
+| ekrana çıxarmaq | print |
 | elan | declaration |
 | enum *(ingiliscə qalır)* | enum |
 | ev direktoriyası | home directory |
@@ -106,11 +106,13 @@ Bu əlavə kitabda işlənən texniki terminlərin Azərbaycanca və ingiliscə 
 | mutability (dəyişə bilmə) *(ingiliscə qalır)* | mutability |
 | mutable (dəyişə bilən) *(ingiliscə qalır)* | mutable |
 | mutable reference (dəyişə bilən istinad) *(ingiliscə qalır)* | mutable reference |
+| nativ | native |
 | nightly Rust *(ingiliscə qalır)* | nightly Rust |
 | nöqtəli vergül | semicolon |
 | obyektyönümlü proqramlaşdırma | object-oriented programming |
 | operator | operator |
 | optimizasiya | optimization |
+| output *(ingiliscə qalır)* | output |
 | ownership (sahiblik) *(ingiliscə qalır)* | ownership |
 | ötürmə | move |
 | paket | package |
