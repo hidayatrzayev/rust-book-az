@@ -248,3 +248,20 @@ def test_english_in_parentheses_followed_by_note():
     assert "ingilis" in kinds("Bu sahiblik (ownership, closure ilə bağlı) qaydalarıdır.")
     # English not at the start of the parentheses is not a gloss
     assert "ingilis" in kinds("Bu sahiblik (bax: ownership) qaydalarıdır.")
+
+
+def test_italic_english_in_parentheses():
+    # the English word in the gloss may be italic: (*ownership*) or (*ownership*, note)
+    assert kinds("Bu sahiblik (*ownership*) qaydalarıdır.") == []
+    assert kinds("Bu sahiblik (*ownership*, Rust-ın əsas ideyası) qaydalarıdır.") == []
+    assert kinds("Bu sahiblik (_ownership_) qaydalarıdır.") == []
+
+
+def test_ambiguous_term_skips_first_use_rule():
+    # "sətir" is both string and line: the lint cannot tell them apart, so no first-use check
+    terms = [Term("string", "sətir", note="[çoxmənalı]"), Term("compiler", "kompilyator")]
+    assert Term("string", "sətir", note="[çoxmənalı] x").ambiguous
+    issues = lint("Bu sətirlər çıxışı göstərir. Kompilyator işləyir.", terms)
+    assert [i.message.split("`")[1] for i in issues] == ["Kompilyator"]
+    # English left in prose is still flagged
+    assert [i.kind for i in lint("Bu string-dir.", terms)] == ["ingilis"]

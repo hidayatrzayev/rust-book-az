@@ -24,6 +24,8 @@ ROOT = Path(__file__).resolve().parents[1]
 GLOSSARY_PATH = ROOT / "GLOSSARY.md"
 KEEP = "—saxlanılır—"
 EVERYDAY = "[gündəlik]"  # note tag: everyday word, no English in parentheses on first use
+AMBIGUOUS = "[çoxmənalı]"  # note tag: the Azerbaijani word has another everyday sense (sətir = string / line);
+                           # the lint cannot tell them apart, so the first-use gloss is added by hand
 # Files whose prose is not technical: no first-use parentheses at all (decided by the human).
 FIRST_USE_EXEMPT = {"foreword.md", "title-page.md"}
 APPROVED = "təsdiqlənib"
@@ -46,10 +48,12 @@ class Term:
     gloss: str = ""  # for kept-English terms: Azerbaijani word given in parentheses on first use
     stems: list[str] = field(default_factory=list)
     everyday: bool = False
+    ambiguous: bool = False
     inline: bool = False  # English given inside the term: "daxili (embedded) qurğu"
 
     def __post_init__(self) -> None:
         self.everyday = self.everyday or EVERYDAY in self.note
+        self.ambiguous = self.ambiguous or AMBIGUOUS in self.note
         if self.keep_english:
             self.az = self.en
         self.inline = bool(re.search(r"\([^)]*\)\s+\S", self.az))
@@ -159,7 +163,7 @@ def _mask_gloss(m: re.Match[str], en_terms: set[str]) -> str:
 
 
 def _is_en_term(s: str, en_terms: set[str]) -> bool:
-    s = " ".join(fold(re.sub(r"\n[ \t]*(?:>[ \t]*)*", " ", s)).split())
+    s = " ".join(fold(re.sub(r"\n[ \t]*(?:>[ \t]*)*", " ", s)).split()).strip("*_")  # (*term*) may be italic
     return any(s == t or s in _plurals(t) for t in en_terms)
 
 
@@ -234,7 +238,7 @@ def lint(md: str, terms: list[Term], seen: set[str] | None = None, first_use: bo
                                 f"`{md[m.start():m.end()]}` tərcümə olunmalıdır: `{t.az}`"))
         # (c) first use of the Azerbaijani term needs the English in parentheses
         key = fold(t.en)
-        if not first_use or t.everyday or key in seen:
+        if not first_use or t.everyday or t.ambiguous or key in seen:
             continue
         stem_re = re.compile(r"(?<!\w)(?:" + "|".join(_ws(s) for s in t.stems) + r")[^\W\d_]*")
         # a use inside a longer Azerbaijani term (xəta in "xəta mesajı") is that term's use
@@ -255,7 +259,7 @@ def lint(md: str, terms: list[Term], seen: set[str] | None = None, first_use: bo
         after = original[m.end():]
         en_alts = "|".join(_ws(x) for x in [key, *sorted(_plurals(key))])
         light = r"(?:\s+(?:et|ver|ol|edil)[^\W\d_]*)?"
-        if not re.match(r"[*_]*(?:-[^\W\d_]+)?" + light + r"\s*\(\s*(?:" + en_alts + r")[^)]*\)", after):
+        if not re.match(r"[*_]*(?:-[^\W\d_]+)?" + light + r"\s*\(\s*[*_]*(?:" + en_alts + r")[^)]*\)", after):
             issues.append(Issue(_line_of(md, m.start()), "ilk-istifadə",
                                 f"`{md[m.start():m.end()]}` bu fəsildə ilk dəfə işlənir: "
                                 f"ardınca `({t.en})` yazılmalıdır"))

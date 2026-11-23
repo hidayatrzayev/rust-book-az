@@ -185,6 +185,8 @@ def compare(az_md: str, en_md: str) -> list[str]:
             for t in (ce - ca):
                 problems.append(f"{kind}: missing or changed in az: {_short(t)}")
             for t in (ca - ce):
+                if kind == "inline_code" and t in ce:
+                    continue  # repeating inline code the English already has is harmless
                 problems.append(f"{kind}: not in English original: {_short(t)}")
     return problems
 

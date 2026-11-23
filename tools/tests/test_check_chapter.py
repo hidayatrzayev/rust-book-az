@@ -140,3 +140,13 @@ def test_shortcut_reference_defined_after_a_fence():
     en = "See [translations].\n\n```text\nx\n```\n\n[translations]: a.html\n"
     az = "Bax [tərcümələr][translations].\n\n```text\nx\n```\n\n[translations]: a.html\n"
     assert compare(az, en) == []
+
+
+def test_inline_code_may_be_repeated_but_not_added():
+    en = "Install `rustup`, a tool."
+    # repeating inline code the English already has is fine
+    assert compare("`rustup` ilə quraşdırın. `rustup` alətdir.", en) == []
+    # new inline code is still an error
+    assert compare("`rustup` ilə quraşdırın. `cargo` alətdir.", en)
+    # and losing it entirely is still an error
+    assert compare("Quraşdırın.", en)
