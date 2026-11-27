@@ -37,6 +37,7 @@ Bu əlavə kitabda işlənən texniki terminlərin Azərbaycanca və ingiliscə 
 | data strukturu | data structure |
 | debug *(ingiliscə qalır)* | debug |
 | derive edilə bilən trait | derivable trait |
+| detal | detail |
 | developer | developer |
 | dəyər | value |
 | dəyişən | variable |
@@ -63,6 +64,7 @@ Bu əlavə kitabda işlənən texniki terminlərin Azərbaycanca və ingiliscə 
 | funksiya | function |
 | funksiyanın gövdəsi | function body |
 | future *(ingiliscə qalır)* | future |
+| generasiya etmək | generate |
 | generic *(ingiliscə qalır)* | generic |
 | heap *(ingiliscə qalır)* | heap |
 | heş cədvəli | hash map |
@@ -82,6 +84,7 @@ Bu əlavə kitabda işlənən texniki terminlərin Azərbaycanca və ingiliscə 
 | kodun avtomatik tamamlanması | code completion |
 | kod revyu | code review |
 | kolleksiya | collection |
+| komanda | team |
 | komanda sətri | command line |
 | kompilyasiya etmək | compile |
 | kompilyator | compiler |
@@ -109,12 +112,15 @@ Bu əlavə kitabda işlənən texniki terminlərin Azərbaycanca və ingiliscə 
 | nativ | native |
 | nightly Rust *(ingiliscə qalır)* | nightly Rust |
 | nöqtəli vergül | semicolon |
+| nümunə | listing |
 | obyektyönümlü proqramlaşdırma | object-oriented programming |
 | operator | operator |
+| opsiya | option (command-line) |
 | optimizasiya | optimization |
 | output *(ingiliscə qalır)* | output |
 | ownership (sahiblik) *(ingiliscə qalır)* | ownership |
 | ötürmə | move |
+| ötürmək | pass (an argument) |
 | paket | package |
 | paket meneceri | package manager |
 | panic *(ingiliscə qalır)* | panic |

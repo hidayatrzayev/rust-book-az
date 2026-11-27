@@ -48,7 +48,7 @@ Hər ingilis texniki termininin **bir** Azərbaycanca qarşılığı var və bü
 | associated function | —saxlanılır— (əlaqəli funksiya) | Rust-a məxsus: *associated function (əlaqəli funksiya)*. | təsdiqlənib |
 | enum | —saxlanılır— | Azərbaycan proqramçıları ingiliscə deyir: *enum-un*, *enum-lar*. Alternativ: *sayma tipi*. | təsdiqlənib |
 | variant | variant | Enum-un variantı. Yazılışı ingiliscə ilə eynidir. | təsdiqlənib |
-| pattern | şablon | [gündəlik] Alternativ: *nümunə*. | təsdiqlənib |
+| pattern | şablon | [gündəlik] *nümunə* işlədilmir: o, *listing* üçündür. | təsdiqlənib |
 | pattern matching | şablon uyğunlaşdırılması | *şablon* (pattern) sözü ilə uyğundur. | təsdiqlənib |
 | match | —saxlanılır— | `match` açar sözü: *match ifadəsi*. | təsdiqlənib |
 | crate | —saxlanılır— | Dizayn sənədində nümunə kimi göstərilib: *crate-ə*. | təsdiqlənib |
@@ -197,3 +197,9 @@ Hər ingilis texniki termininin **bir** Azərbaycanca qarşılığı var və bü
 | Internet of Things (IoT) | Əşyaların İnterneti (IoT) | Mötərizədə ingiliscə abreviatura; *IoT tətbiqləri*. | təsdiqlənib |
 | benchmark | bençmark | [gündəlik] Fel: *bençmark etmək*; *bençmark testləri*. `#[bench]` kimi kod dəyişmir. | təsdiqlənib |
 | troubleshooting | problemlərin aradan qaldırılması | [gündəlik] 1.1 bölməsinin başlığı; lövbər `#problemlərin-aradan-qaldırılması`. | təsdiqlənib |
+| listing | nümunə | [gündəlik] *Listing 1-1* → *Nümunə 1-1*; şəkilçi rəqəmə görə: *Nümunə 1-1-dəki kod*, *Nümunə 1-2-də*. Kod blokunun altındakı etiketi və yuxarıdakı *Filename:* → *Fayl:* etiketini `tools/az_listing.py` tərcümə edir. Ümumi mənada da (*kitabdakı nümunələr*). | təsdiqlənib |
+| generate | generasiya etmək | [gündəlik] *kod generasiya etmək*; isim: *kod generasiyası*. Sadə “yaratmaq” (create) mənasında *yaratmaq* qalır. | təsdiqlənib |
+| option (command-line) | opsiya | [gündəlik] Komanda sətri opsiyası: *`/B` opsiyası*, *`--release` opsiyası ilə*. Mətndə *option* yazılıbsa *opsiya*, *flag* yazılıbsa *flag* (bax *flag*). Rust-ın `Option` tipi kodda olduğu kimi qalır. | təsdiqlənib |
+| team | komanda | [gündəlik] *Rust komandası* (the Rust team). *komanda* həm də command deməkdir; məna kontekstdən aydın olur. | təsdiqlənib |
+| detail | detal | [gündəlik] *üç vacib detal*, *aşağı səviyyəli detallar*, *mövzunun detallarına girmək*. *təfərrüat* işlədilmir. *for details, see …* → *ətraflı məlumat üçün … baxın*. | təsdiqlənib |
+| pass (an argument) | ötürmək | [gündəlik] *`println!`-ə arqument kimi ötürürük*, *funksiyaya istinad ötürmək*. *move* (sahiblik) isə isim kimi *ötürmə* (bax *move*); məna kontekstdən aydın olur. | təsdiqlənib |

@@ -39,6 +39,22 @@ def test_rust_fence_comment_translation_passes():
     assert compare(az, EN)
 
 
+def test_cmd_fence_comment_translation_passes():
+    en = "```cmd\n> dir /B %= only names =%\nmain.rs\n```\n"
+    assert compare(en.replace("only names", "yalnız adlar"), en) == []
+    assert compare(en.replace("dir /B", "dir /A"), en)
+    assert compare(en.replace("main.rs", "lib.rs"), en)
+
+
+def test_shell_prompt_comment_translation_passes():
+    en = "```console\n$ ./main # or .\\main on Windows\nHello, world!\n```\n"
+    assert compare(en.replace("or .\\main on Windows", "Windows-da: .\\main"), en) == []
+    assert compare(en.replace("$ ./main", "$ ./mian"), en)
+    assert compare(en.replace("Hello, world!", "Salam!"), en)
+    url = "```console\n$ curl https://x.org/#a\n```\n"
+    assert compare(url.replace("#a", "#b"), url)
+
+
 def test_fence_lang_change_fails():
     assert compare(EN.replace("```rust", "```Rust"), EN)
 

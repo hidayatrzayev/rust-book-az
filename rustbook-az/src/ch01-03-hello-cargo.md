@@ -56,7 +56,7 @@ içində işə salsanız, Git faylları yaradılmayacaq; bu davranışı
 > etməməsini təyin edə bilərsiniz. Mövcud seçimləri görmək üçün
 > `cargo new --help` komandasını işə salın.
 
-_Cargo.toml_ faylını seçdiyiniz mətn redaktorunda açın. O, Listing 1-2-dəki
+_Cargo.toml_ faylını seçdiyiniz mətn redaktorunda açın. O, Nümunə 1-2-dəki
 koda bənzəməlidir.
 
 <Listing number="1-2" file-name="Cargo.toml" caption="`cargo new` tərəfindən yaradılmış *Cargo.toml* faylının məzmunu">
@@ -99,7 +99,7 @@ fn main() {
 }
 ```
 
-Cargo sizin üçün eynilə Listing 1-1-də yazdığımız kimi “Hello, world!” proqramı
+Cargo sizin üçün eynilə Nümunə 1-1-də yazdığımız kimi “Hello, world!” proqramı
 yaradıb! İndiyədək bizim layihə ilə Cargo-nun yaratdığı layihə arasındakı
 fərqlər bunlardır: Cargo kodu _src_ direktoriyasına yerləşdirib, bizim isə kök
 direktoriyada _Cargo.toml_ konfiqurasiya faylımız var.
@@ -135,7 +135,7 @@ faylı _debug_ adlı direktoriyaya yerləşdirir. İcra olunan faylı bu komanda
 işə sala bilərsiniz:
 
 ```console
-$ ./target/debug/hello_cargo # or .\target\debug\hello_cargo.exe on Windows
+$ ./target/debug/hello_cargo # Windows-da: .\target\debug\hello_cargo.exe
 Hello, world!
 ```
 

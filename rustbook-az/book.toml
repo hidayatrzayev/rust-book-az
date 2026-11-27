@@ -24,6 +24,12 @@ before = ["trpl-note"]
 command = "cargo run --manifest-path ../rustbook-en/packages/mdbook-trpl/Cargo.toml --bin mdbook-trpl-listing"
 output-mode = "default"
 
+# Azerbaijani "Nümunə N-M" / "Fayl:" labels on trpl-listing's HTML (tools/az_listing.py).
+[preprocessor.az-listing]
+command = "python3 ../tools/az_listing.py"
+after = ["trpl-listing"]
+renderers = ["html"]
+
 [rust]
 edition = "2024"
 

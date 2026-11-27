@@ -13,7 +13,7 @@ təminatı yazmağınıza kömək edir. Proqramlaşdırma dillərinin
 dizaynında yüksək səviyyəli erqonomika ilə aşağı səviyyəli
 idarəetmə çox vaxt bir-biri ilə ziddiyyət təşkil edir; Rust bu ziddiyyətə meydan
 oxuyur. Güclü texniki imkanlarla əla *developer* təcrübəsi arasında tarazlıq
-yaradaraq, Rust sizə aşağı səviyyəli təfərrüatları — məsələn, yaddaşdan
+yaradaraq, Rust sizə aşağı səviyyəli detalları — məsələn, yaddaşdan
 istifadəni — ənənəvi olaraq belə idarəetmə ilə bağlı olan çətinliklər olmadan
 idarə etmək imkanı verir.
 
@@ -106,7 +106,7 @@ faydalı olar.
 
 Ümumiyyətlə, bu kitab sizin onu əvvəldən sonadək ardıcıl oxuduğunuzu güman edir.
 Sonrakı fəsillər əvvəlki fəsillərdəki anlayışlar üzərində qurulur; əvvəlki
-fəsillər müəyyən mövzunun təfərrüatlarına girməyə bilər, amma həmin mövzuya
+fəsillər müəyyən mövzunun detallarına girməyə bilər, amma həmin mövzuya
 sonrakı fəsildə yenidən qayıdacağıq.
 
 Bu kitabda iki növ fəsil tapacaqsınız: anlayış fəsilləri və layihə fəsilləri.
@@ -119,7 +119,7 @@ qalanları anlayış fəsilləridir.
 necə yazmağı və Rust-ın paket meneceri və *build* aləti olan
 Cargo-dan necə istifadə etməyi izah edir. **2-ci fəsil** Rust-da proqram
 yazmağa praktiki girişdir: burada ədəd tapma oyunu yazacaqsınız. Burada
-anlayışları ümumi şəkildə əhatə edirik, sonrakı fəsillər isə əlavə təfərrüatlar
+anlayışları ümumi şəkildə əhatə edirik, sonrakı fəsillər isə əlavə detallar
 verəcək. Dərhal işə girişmək istəyirsinizsə, 2-ci fəsil məhz bunun üçündür.
 Hər şeyi incəliklərinə qədər öyrənməyi sevirsinizsə, 2-ci fəsli hələlik ötürüb,
 **3-cü fəslə** keçə bilərsiniz: orada Rust-ın digər proqramlaşdırma dillərinə

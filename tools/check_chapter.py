@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Check that a translated chapter keeps every protected item of its English original.
 
-Protected items: fenced code blocks (comments inside `rust` fences may be translated),
+Protected items: fenced code blocks (comments may be translated: `//` etc. in `rust` fences,
+`%= … =%` in `cmd` fences, ` # …` after a `$ `/`> ` prompt in shell fences),
 inline code, `{{#...}}` directives, `<Listing>` tags (except the caption text),
 link targets (the `#anchor` part is checked against the az headings instead),
 `<!-- ignore -->` markers and `<a id>` anchors.
@@ -22,6 +23,9 @@ EN_SRC = ROOT / "rustbook-en" / "src"
 # Files that exist only in the Azerbaijani book (generated or original), so have no English twin.
 AZ_ONLY = {"appendix-08-glossary.md"}
 
+CMD_COMMENT_RE = re.compile(r"%=.*?=%")  # CMD inline comment: `dir /B %= … =%`
+SHELL_COMMENT_RE = re.compile(r"^(\s*[$>] .*?\s)#\s.*$", re.M)  # `$ ./main # or …`
+SHELL_FENCES = {"console", "powershell", "sh", "bash", "shell", "text"}
 FENCE_RE = re.compile(r"^(?P<prefix>[ \t>]*)(?P<fence>`{3,}|~{3,})(?P<info>.*)$")
 DIRECTIVE_RE = re.compile(r"\{\{#[^}]*\}\}")
 LISTING_RE = re.compile(r"<Listing\b[^>]*>")
@@ -164,6 +168,10 @@ def _normalise(kind: str, text: str) -> str:
             body = "\n".join(lines[1:-1]) if len(lines) > 1 else ""
             closing = lines[-1] if len(lines) > 1 else ""
             return lines[0] + "\n" + strip_comments(body) + "\n" + closing
+        if info.split(",")[0].strip() == "cmd":
+            return CMD_COMMENT_RE.sub("%==%", text)
+        if info.split(",")[0].strip() in SHELL_FENCES:
+            return SHELL_COMMENT_RE.sub(r"\1#", text)
     return text
 
 

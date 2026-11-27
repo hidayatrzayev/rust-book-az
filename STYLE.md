@@ -29,7 +29,7 @@ Heç vaxt dəyişdirilmir:
 
 - Kod bloklarının məzmunu, sətirdaxili kod (`` `...` ``), Rust açar sözləri;
 - `{{#include ...}}` və `{{#rustdoc_include ...}}` göstərişləri;
-- `<Listing ...>` teqinin atributları (`number`, `file-name`). **Yalnız `caption` mətni tərcümə olunur**, çünki oxucuya göstərilir;
+- `<Listing ...>` teqinin atributları (`number`, `file-name`). **Yalnız `caption` mətni tərcümə olunur**, çünki oxucuya göstərilir. Mətndə *Listing 1-1* → *Nümunə 1-1* (*Nümunə 1-1-dəki kod*); kod altındakı “Listing” və “Filename:” etiketlərini `tools/az_listing.py` tərcümə edir;
 - keçid hədəfləri (yalnız `#anchor` hissəsi tərcümə olunmuş başlığa uyğun yenilənir);
 - `<!-- ignore -->` işarələri və `<a id="..."></a>` köhnə başlıq lövbərləri;
 - `// ANCHOR:` / `// ANCHOR_END:` sətirləri və `output.txt` faylları.
@@ -48,7 +48,7 @@ Rəsmi normativ mənbə (AMEA-nın *Azərbaycan dilinin orfoqrafiya qaydaları*,
 - **Ara sözlər** (*məsələn, əslində, beləliklə, ümumiyyətlə, yəqin, görünür, çox güman ki…*): cümlənin əvvəlində sonra, ortasında hər iki tərəfdən vergül. *sanki*, *elə bil* vergülsüz.
 - **Şərt budağı** (*-sa/-sə*, *əgər*): budaq cümlədən sonra vergül.
 - **Mübtəda *o / bu***: ardınca feildən başqa söz gəlirsə vergül (*O, artıq sizdə var*; *Bu, sizi … edir*); feildən əvvəl vergül yoxdur (*O getdi*). Təyin kimi (*bu gün*, *bu dəfə*) vergülsüz.
-- **Feli bağlama**: tərzi-hərəkət / səbəb-məqsəd mənalı feli bağlama tərkibi xəbərdən başqa üzvlərlə ayrılırsa, ondan sonra vergül (*Kompilyatorla birlikdə işləyərək, komanda…*). Bilavasitə xəbərin yanında gəlirsə vergül yoxdur (*`--vcs=git` istifadə edərək dəyişə bilərsiniz*). *-ıb/-ib* həmcins xəbər olduqda (öz tamamlığı ilə ayrıca hərəkət) sonra vergül (*komandasını daxil edib, ona … ötürün*); sıx cüt hərəkətdə (*kompilyasiya edib işə salmaq*) vergül yoxdur. Mənbələr bu sahədə tam razı deyil; bu kitab yuxarıdakı qaydanı izləyir.
+- **Feli bağlama**: tərzi-hərəkət / səbəb-məqsəd mənalı feli bağlama tərkibi xəbərdən başqa üzvlərlə ayrılırsa, ondan sonra vergül (*Kompilyatorla birlikdə işləyərək, komanda…*). Bilavasitə xəbərin yanında gəlirsə vergül yoxdur (*`--vcs=git` istifadə edərək dəyişə bilərsiniz*). Zaman mənalı *-dıqdan sonra* tərkibindən sonra vergül yoxdur (*Rust-ı quraşdırdıqdan sonra artıq …*). *Əks halda* ara söz deyil, şərt zərfliyidir: vergülsüz (*Əks halda kömək almaq üçün …*). *-ıb/-ib* həmcins xəbər olduqda (öz tamamlığı ilə ayrıca hərəkət) sonra vergül (*komandasını daxil edib, ona … ötürün*); sıx cüt hərəkətdə (*kompilyasiya edib işə salmaq*) vergül yoxdur. Mənbələr bu sahədə tam razı deyil; bu kitab yuxarıdakı qaydanı izləyir.
 - **Dırnaq**: “ ” (ingilis qoşa dırnaq, müasir praktikada əsas forma); daxili sitat üçün ‘ ’. Dırnaqdakı ada artırılan şəkilçi dırnaqdan kənarda yazılır: “Hello, world!” proqramı, “Quraşdırma”nın.
 - **Defis**: rəqəm və abreviaturadan sonra şəkilçi defislə (*2-ci*, *1-1-dəki*, *IDE-nin*, *API-ni*); ingiliscə saxlanılan terminlərdən sonra da defis (bax “Terminlər”).
 - **Tire**: əlavə izah üçün hər iki tərəfdən boşluqla ( — ).
@@ -62,8 +62,9 @@ Rəsmi normativ mənbə (AMEA-nın *Azərbaycan dilinin orfoqrafiya qaydaları*,
 - Uzun feli sifət / feli bağlama zəncirləri (*…edən …olan …yaradan X*) qısa cümlələrə bölünür; hər cümlədə bir fikir. İngiliscə tire arasındakı izah (*Cargo, the … tool, makes …*) Azərbaycanca ayrıca cümlə olur:
   - ✗ *Cargo — Rust ilə birlikdə gələn build aləti və asılılıqları idarə edən alət — asılılıqları … eyni cür edir.*
   - ✓ *Cargo Rust ilə birlikdə gələn build aləti və asılılıq (dependency) meneceridir. Onun sayəsində asılılıqları … idarə etmək asandır və bütün Rust ekosistemində eyni cür işləyir.*
+- Zənciri bölmək cümləni uşaq dilinə salmamalıdır; yığcam, yetkin quruluş seçilir: ✓ *Rust makroları kod generasiya etməklə dilin sintaksisini genişləndirməyə imkan verir* (✗ *…kod yaradan kod yazmağın bir üsuludur*; ✗ *Makro da koddur, amma o, başqa kod yaradır*).
 - Əvvəl məqsəd, sonra vasitə: ✓ *Rust təhlükəsiz kodun eyni zamanda sürətli olmasına çalışır. Bunun üçün o, sıfır xərcli abstraksiyalardan (zero-cost abstractions) istifadə edir: …*
-- Vurğulanan üzv xəbərdən əvvəl: ✓ *Rust-da isə nəzarətçi rolunu kompilyator oynayır: …*
+- Vurğulanan üzv xəbərdən əvvəl: ✓ *Rust-da isə nəzarətçi rolunu kompilyator oynayır: …*; ✓ *Bu kiçik proqramdakı bütün işi bu sətir görür* (✗ *Bu sətir bu kiçik proqramdakı bütün işi görür*).
 - Miqdar sözü sifətlərdən əvvəl: ✓ *Yüzlərlə böyük və kiçik şirkət* (✗ *Böyük və kiçik yüzlərlə şirkət*).
 - Eyni söz mübtəda və tamamlıq kimi yan-yana gəlmir (✗ *Rust, Rust proqramlaşdırma dilini…*); geri istinad olunur: ✓ *Rust həm də dilin özünü, icmasını … inkişaf etdirmək istəyən insanlar üçündür.* Adi isim mübtədadan sonra vergül qoyulmur.
 
@@ -72,6 +73,11 @@ Rəsmi normativ mənbə (AMEA-nın *Azərbaycan dilinin orfoqrafiya qaydaları*,
 - Kitab dili sözləri yox, sadə sözlər: *ehtiva etmək* → *tərkibində … olmaq*; *gatekeeper* → *nəzarətçi* (✗ *qapıçı*); *assume* → *güman etmək* (✗ *fərz etmək*); *makes no assumptions* → *heç bir fərziyyə irəli sürmür* (✗ *fərziyyə etmir*); *such* → *bu kimi* (✗ *belə*); *build our own implementation of* → *özümüz realizə edəcəyik*.
 - Tavtologiya yoxdur: ✗ *inteqrasiya olunmuş inkişaf mühiti … inteqrasiyasını*; ✗ *fərz edir … fərziyyə etmir*; ✗ *səyahəti … səyahəti*.
 - İngiliscədəki təkrar qonşu cümlələrdə mümkün qədər saxlanmır; uyğun söz varsa, ikinci dəfə başqa sözlə verilir. Bu sərt qayda deyil: yaxşı əvəzedici yoxdursa və ya əvəzləmə mənaya zərər verirsə, təkrar qalır. Texniki terminlər heç vaxt sinonimlə əvəzlənmir (lüğətə uyğunluq təkrardan önəmlidir). Nümunə: *wonderful features … among a host of other wonderful features* → ✓ *dilin gözəl xüsusiyyətləri … bir çox digər üstünlüklə yanaşı* (✗ *gözəl xüsusiyyətləri … digər gözəl xüsusiyyətlə yanaşı*).
+- *Now that …* səbəb deyil, növbəti addıma keçiddir: ✓ *Rust-ı quraşdırdıqdan sonra artıq ilk proqramınızı yazmaq vaxtı çatıb* (✗ *quraşdırdığınıza görə ilk Rust proqramınızı yazmağın vaxtıdır*). *-dığına görə* yalnız real səbəb üçün. *it's time to* → *… vaxtı çatıb*.
+- İngiliscə məqsəd budağı (*enter the following commands to make X*) ayrıca mübtədalı cümləyə çevrilmir (✗ *…daxil edin: onlar X yaradır*); alət + əmr: ✓ *aşağıdakı komandalarla X yaradın*.
+- İngilis idiomları hərfi çevrilmir, mənası verilir: *the first piece of the puzzle* → ✓ *ilk hissə* (✗ *tapmacanın birinci parçası*: *tapmaca* “riddle” deməkdir).
+- Kod blokundan əvvəlki *like this: / as follows:* hərfi çevrilmir (✗ *…ötürün, belə:*); iki nöqtə kifayətdir: ✓ *Rust proqramını işə salmazdan əvvəl mənbə faylınızı `rustc` kompilyatoru ilə kompilyasiya etməlisiniz:*. Kod blokunun özü göstərdiyini (*passing it the name of your source file*) mətndə təkrarlamağa ehtiyac yoxdur.
+- *so we'll do the same here* → ✓ *biz də bu ənənəyə sadiq qalırıq* (✗ *ona görə biz də burada eyni şeyi edəcəyik*).
 - Felin idarəsi düzgün: *ümid etmək* + yönlük hal (*olmağa ümid edir*).
 - *buraxılış* yalnız *edition* deməkdir; "released" → *çıxmış / çıxıb*.
 - Kitabın adı mətndə *Rust Proqramlaşdırma Dili*.
@@ -89,7 +95,7 @@ Başlıqlar tərcümə olunur. mdBook lövbərləri başlıqdan yaradıldığı 
 
 ## Kod şərhləri
 
-Kod nümunələrindəki şərhlər (`//`, `///`, `//!`, `/* */`) **tərcümə olunur** və lüğətə uyğun yazılır. Yalnız şərh mətni dəyişir: kod, sətir literalları, identifikatorlar dəyişməz qalır. Şərhlər həm fəsil faylındakı ```` ```rust ```` bloklarında, həm də `rustbook-az/listings/` direktoriyasındakı `.rs` fayllarında tərcümə olunur. `python tools/check_listings.py` şərhdən başqa hər fərqi tapır.
+Kod nümunələrindəki şərhlər (`//`, `///`, `//!`, `/* */`) **tərcümə olunur** və lüğətə uyğun yazılır. Yalnız şərh mətni dəyişir: kod, sətir literalları, identifikatorlar dəyişməz qalır. **Bütün kod bloklarındakı bütün şərhlər** tərcümə olunur: fəsil faylındakı ```` ```rust ```` blokları, ```` ```cmd ```` bloklarındakı `%= … =%` şərhləri, ```` ```console ```` / shell bloklarında `$ ` və ya `> ` sorğusundan sonrakı ` # …` şərhləri (*`$ ./main # Windows-da: .\main`*) və `rustbook-az/listings/` direktoriyasındakı `.rs` faylları. `python tools/check_chapter.py` (fəsil faylları) və `python tools/check_listings.py` (`listings/`) şərhlərdən başqa hər fərqi tapır. `python tools/check_listings.py` şərhdən başqa hər fərqi tapır.
 
 ## English summary
 
@@ -106,4 +112,4 @@ Kod nümunələrindəki şərhlər (`//`, `///`, `//!`, `/* */`) **tərcümə ol
 - Notes: `> Note: ` becomes exactly `> Qeyd: ` (rendered as a note box by `tools/az_note.py`).
 - Punctuation: see “Durğu işarələri” (comma before amma/lakin/çünki/yəni, after ki and -sa clauses, after detached converb phrases; “ ” quotes with suffixes outside; hyphen after numbers/abbreviations).
 - Lessons from the introduction review (split long participle chains, no literal or bookish wording, no tautology, avoid repeating a word in neighbouring sentences just because the English does, unless no good alternative exists (glossary terms are never swapped for synonyms), quantifier before adjectives, Title Case for spelled-out abbreviations, Azerbaijani first in phrases like *açıq (public) …*): see “Redaktə dərsləri”.
-- Compiler output stays English; the prose around it is translated. Comments in code listings are translated.
+- Compiler output stays English; the prose around it is translated. All comments in all code blocks are translated (`rust`, `cmd` `%= … =%`, shell ` # …` after a prompt, listing `.rs` files).

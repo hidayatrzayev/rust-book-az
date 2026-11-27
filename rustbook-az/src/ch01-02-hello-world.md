@@ -1,15 +1,15 @@
 ## Hello, World!
 
-Rust-ı quraşdırdığınıza görə ilk Rust proqramınızı yazmağın vaxtıdır. Yeni dil
+Rust-ı quraşdırdıqdan sonra artıq ilk proqramınızı yazmaq vaxtı çatıb. Yeni dil
 öyrənərkən ekrana `Hello, world!` mətnini çıxaran kiçik proqram yazmaq
-ənənədir, ona görə biz də burada eyni şeyi edəcəyik!
+ənənədir, biz də bu ənənəyə sadiq qalırıq!
 
 > Qeyd: Bu kitab komanda sətri ilə ilkin tanışlığınızın olduğunu güman edir.
-> Rust kodu necə redaktə etdiyinizə, hansı alətlərdən istifadə etdiyinizə və ya
-> kodunuzun harada saxlandığına xüsusi tələblər qoymur, ona görə də komanda
+> Kodu hansı alətlərlə və necə redaktə etdiyiniz, ya da onun harada saxlandığı
+> ilə bağlı Rust heç bir xüsusi tələb irəli sürmür, ona görə də komanda
 > sətri əvəzinə IDE istifadə etməyi üstün tutursunuzsa, sevimli IDE-nizdən
 > istifadə edə bilərsiniz. Hazırda bir çox IDE-də müəyyən dərəcədə Rust dəstəyi
-> var; təfərrüatlar üçün IDE-nin dokumentasiyasına baxın. Rust komandası
+> var; ətraflı məlumat üçün IDE-nin dokumentasiyasına baxın. Rust komandası
 > `rust-analyzer` vasitəsilə əla IDE dəstəyi təmin etməyə fokuslanıb. Ətraflı
 > məlumat üçün [Əlavə D-yə][devtools]<!-- ignore --> baxın.
 
@@ -23,9 +23,8 @@ harada yerləşməsi Rust üçün fərq etmir, amma bu kitabdakı tapşırıqlar
 layihələr üçün ev direktoriyanızda _projects_ direktoriyası
 yaradıb bütün layihələrinizi orada saxlamağı təklif edirik.
 
-Terminal açın və aşağıdakı komandaları daxil edin: onlar _projects_
-direktoriyasını və onun içində “Hello, world!” layihəsi üçün direktoriya
-yaradır.
+Terminalı açın və aşağıdakı komandalarla _projects_ direktoriyasını, onun
+içində isə “Hello, world!” layihəsi üçün direktoriya yaradın.
 
 Linux, macOS və Windows-dakı PowerShell üçün bunu daxil edin:
 
@@ -55,7 +54,7 @@ həmişə _.rs_ genişlənməsi ilə bitir. Fayl adında birdən çox söz işl�
 onları alt xətt simvolu ilə ayırmaq qəbul olunmuş qaydadır.
 Məsələn, _helloworld.rs_ əvəzinə _hello_world.rs_ yazın.
 
-İndi yenicə yaratdığınız _main.rs_ faylını açın və Listing 1-1-dəki kodu daxil
+İndi yenicə yaratdığınız _main.rs_ faylını açın və Nümunə 1-1-dəki kodu daxil
 edin.
 
 <Listing number="1-1" file-name="main.rs" caption="Ekrana `Hello, world!` çıxaran proqram">
@@ -87,7 +86,7 @@ Hello, world!
 ```
 
 Əməliyyat sisteminizdən asılı olmayaraq, terminala
-`Hello, world!` sətri (string) çıxmalıdır. Bu mətni görmürsünüzsə, kömək almaq
+`Hello, world!` yazısı çıxmalıdır. Əks halda kömək almaq
 üçün Quraşdırma bölməsinin
 [“Problemlərin aradan qaldırılması”][troubleshooting]<!-- ignore --> hissəsinə
 qayıdın.
@@ -101,8 +100,8 @@ yazdınız. Bu, sizi Rust proqramçısı edir — xoş gəlmisiniz!
 
 ### Rust proqramının anatomiyası
 
-Gəlin bu “Hello, world!” proqramını ətraflı nəzərdən keçirək. Tapmacanın
-birinci parçası budur:
+Gəlin bu “Hello, world!” proqramını ətraflı nəzərdən keçirək. İlk hissə
+budur:
 
 ```rust
 fn main() {
@@ -133,18 +132,17 @@ boşluq qoyaraq yerləşdirmək yaxşı üslub sayılır.
 println!("Hello, world!");
 ```
 
-Bu sətir bu kiçik proqramdakı bütün işi görür: ekrana mətn çıxarır. Burada
-diqqət etməli olduğunuz üç vacib təfərrüat var.
+Bu kiçik proqramdakı bütün işi bu sətir görür: ekrana mətn çıxarır. Burada
+diqqət etməli olduğunuz üç vacib detal var.
 
-Birincisi, `println!` Rust makrosunu çağırır. Əgər o, funksiya
-çağırsaydı, `println` (`!` olmadan) kimi yazılardı. Rust makroları Rust
-sintaksisini genişləndirmək üçün kod yaradan kod yazmağın bir üsuludur
-və onları [20-ci fəsildə][ch20-macros]<!-- ignore --> daha ətraflı müzakirə
-edəcəyik. Hələlik bilməyiniz kifayətdir ki, `!` işarəsi adi funksiya əvəzinə
+Birincisi, burada `println!` ilə Rust makrosu çağırılır. Funksiya
+çağırılsaydı, `println` (`!` olmadan) kimi yazılardı. Rust makroları
+kod generasiya etməklə dilin sintaksisini genişləndirməyə imkan verir; onlardan
+[20-ci fəsildə][ch20-macros]<!-- ignore --> daha ətraflı danışacağıq. Hələlik bilməyiniz kifayətdir ki, `!` işarəsi adi funksiya əvəzinə
 makro çağırdığınızı bildirir və makrolar həmişə funksiyalarla eyni qaydalara
 əməl etmir.
 
-İkincisi, `"Hello, world!"` sətrini görürsünüz. Bu sətri `println!`-ə arqument kimi ötürürük və sətir ekrana çıxarılır.
+İkincisi, `"Hello, world!"` sətrini (string) görürsünüz. Bu sətri `println!`-ə arqument kimi ötürürük və sətir ekrana çıxarılır.
 
 Üçüncüsü, sətri nöqtəli vergüllə, yəni `;` ilə bitiririk; bu,
 ifadənin bitdiyini və növbətinin başlamağa hazır olduğunu
@@ -158,9 +156,8 @@ göstərir. Rust kodunun əksər sətirləri nöqtəli vergüllə bitir.
 Yenicə yaradılmış proqramı işə saldınız, gəlin indi prosesin hər addımını
 nəzərdən keçirək.
 
-Rust proqramını işə salmazdan əvvəl onu Rust kompilyatoru ilə kompilyasiya
-etməlisiniz: `rustc` komandasını daxil edib, ona mənbə faylınızın adını ötürün,
-belə:
+Rust proqramını işə salmazdan əvvəl mənbə faylınızı `rustc` kompilyatoru ilə
+kompilyasiya etməlisiniz:
 
 ```console
 $ rustc main.rs
@@ -178,12 +175,12 @@ $ ls
 main  main.rs
 ```
 
-Linux və macOS-da iki fayl görəcəksiniz. Windows-da PowerShell-də isə
-CMD-dəki kimi üç fayl görünəcək. Windows-da CMD ilə isə bunu daxil
-edərdiniz:
+Linux və macOS-da iki fayl görəcəksiniz. Windows-da isə həm PowerShell-də,
+həm də CMD-də üç fayl görünəcək. CMD-də bunun üçün aşağıdakı komandanı daxil
+edin:
 
 ```cmd
-> dir /B %= the /B option says to only show the file names =%
+> dir /B %= /B opsiyası yalnız fayl adlarını göstərir =%
 main.exe
 main.pdb
 main.rs
@@ -191,11 +188,11 @@ main.rs
 
 Burada _.rs_ genişlənməli mənbə kodu faylı, icra olunan fayl
 (Windows-da _main.exe_, digər bütün platformalarda isə _main_) və Windows
-istifadə edərkən *debug* məlumatını saxlayan, _.pdb_ genişlənməli fayl görünür.
+istifadə edərkən *debug* məlumatını saxlayan _.pdb_ genişlənməli fayl görünür.
 Buradan _main_ və ya _main.exe_ faylını belə işə salırsınız:
 
 ```console
-$ ./main # or .\main on Windows
+$ ./main # Windows-da: .\main
 ```
 
 _main.rs_ faylınız “Hello, world!” proqramınızdırsa, bu komanda terminalınıza
@@ -205,10 +202,9 @@ world!` çıxarır.
 Ruby, Python və ya JavaScript kimi dinamik proqramlaşdırma dili ilə daha çox tanışsınızsa, proqramı ayrı addımlarla kompilyasiya edib
 işə salmağa öyrəşməmiş ola bilərsiniz. Rust _əvvəlcədən kompilyasiya olunan_
 (ahead-of-time compiled) dildir; yəni proqramı kompilyasiya edib, icra olunan
-faylı başqasına verə bilərsiniz və o, Rust quraşdırılmamış olsa belə, onu işə
-sala bilər. Kiməsə _.rb_, _.py_ və ya _.js_ faylı versəniz, onda müvafiq olaraq
-Ruby, Python və ya JavaScript realizasiyası quraşdırılmış
-olmalıdır. Lakin həmin dillərdə proqramı kompilyasiya edib işə salmaq üçün cəmi
+faylı başqasına verə bilərsiniz və o, Rust quraşdırmadan belə onu işə
+sala bilər. Kiməsə _.rb_, _.py_ və ya _.js_ faylı versəniz, onun kompüterində
+müvafiq olaraq Ruby, Python və ya JavaScript quraşdırılmış olmalıdır. Lakin həmin dillərdə proqramı kompilyasiya edib işə salmaq üçün cəmi
 bir komanda kifayətdir. Dil dizaynında hər şey kompromisdir.
 
 Sadə proqramlar üçün yalnız `rustc` ilə kompilyasiya etmək kifayətdir, lakin

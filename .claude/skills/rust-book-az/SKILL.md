@@ -22,7 +22,8 @@ edit it). Target: `rustbook-az/src/<file>.md` (same file name; it starts as a co
 3. **Protected items: never change** (the checks fail if you do):
    - fenced code blocks and inline code (`` `...` ``), including Rust keywords; compiler output stays English;
    - `{{#include}}` / `{{#rustdoc_include}}` directives;
-   - `<Listing ...>` attributes (`number`, `file-name`); only the `caption` text is translated;
+   - `<Listing ...>` attributes (`number`, `file-name`); only the `caption` text is translated. In prose,
+     "Listing 1-1" becomes "Nümunə 1-1" ("Nümunə 1-1-dəki kod"); the rendered labels are done by `tools/az_listing.py`;
    - link targets, `<!-- ignore -->` markers, `<a id="..."></a>` anchors;
    - in listings: code, string literals, identifiers, `// ANCHOR:` / `// ANCHOR_END:` lines, `output.txt`.
 4. **Terms**: every technical term comes from `GLOSSARY.md`, one rendering only. If you need a term that
@@ -38,6 +39,8 @@ edit it). Target: `rustbook-az/src/<file>.md` (same file name; it starts as a co
    link to a translated heading (in this file and in others) to the new anchor.
 7. **Listing comments**: translate `//`, `///`, `//!`, `/* */` comments in the chapter's listings in
    `rustbook-az/listings/<chapter>/` (and inside `rust` fences in the chapter file), following the glossary.
+   **Every comment in every code block is translated**, not only Rust ones: `%= … =%` in `cmd` fences and
+   ` # …` after a `$ `/`> ` prompt in `console`/shell fences (`$ ./main # Windows-da: .\main`).
 8. **Check** (all must pass):
    ```bash
    python tools/check_chapter.py rustbook-az/src/<file>.md
