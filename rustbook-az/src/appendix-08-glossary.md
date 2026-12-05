@@ -34,6 +34,7 @@ Bu əlavə kitabda işlənən texniki terminlərin Azərbaycanca və ingiliscə 
 | çoxaxınlı | multithreaded |
 | daxili (embedded) qurğu | embedded device |
 | dangling reference (boşda qalan istinad) *(ingiliscə qalır)* | dangling reference |
+| data | data |
 | data strukturu | data structure |
 | debug *(ingiliscə qalır)* | debug |
 | defolt | default |
