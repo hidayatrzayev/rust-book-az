@@ -28,7 +28,7 @@ faylı `KÖHNƏLİB` kimi göstərir.
 | ch03-03-how-functions-work.md | başlanmayıb | 9cc190796f28505c7a9a9cacea42f50d895ff3bd |
 | ch03-04-comments.md | başlanmayıb | 9cc190796f28505c7a9a9cacea42f50d895ff3bd |
 | ch03-05-control-flow.md | başlanmayıb | 9cc190796f28505c7a9a9cacea42f50d895ff3bd |
-| ch04-00-understanding-ownership.md | qaralama | a5e0c5b2c5f9054be3b961aea2c7edfeea591de8 |
+| ch04-00-understanding-ownership.md | yoxlanılıb | a5e0c5b2c5f9054be3b961aea2c7edfeea591de8 |
 | ch04-01-what-is-ownership.md | başlanmayıb | 05d114287b7d6f6c9253d5242540f00fbd6172ab |
 | ch04-02-references-and-borrowing.md | başlanmayıb | bb86b1763bdfb823e3e1d52c57020543b0fc7c4a |
 | ch04-03-slices.md | başlanmayıb | 8a6130451b0817ead5c2522ce641dcb0f11a8571 |
