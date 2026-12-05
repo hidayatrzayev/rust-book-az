@@ -53,9 +53,9 @@ jobs:
             Read .github/agents/review.md and follow it exactly for this PR.
           claude_args: |
             --model claude-opus-5-5
-            --max-turns 120
+            --max-turns 40
             --permission-mode acceptEdits
-            --allowedTools "Read,Write,Glob,Grep,Bash(python tools/:*),Bash(sed -n:*),Bash(grep:*),Bash(ls:*),Bash(git diff:*),Bash(git log:*)"
+            --allowedTools "Read,Write,Glob,Grep,Bash(python tools/agent.py:*),Bash(python tools/status.py:*),Bash(python tools/glossary.py:*),Bash(python tools/check_chapter.py:*),Bash(python tools/check_listings.py:*),Bash(sed -n:*),Bash(grep:*),Bash(ls:*),Bash(wc:*),Bash(diff:*),Bash(git diff:*),Bash(git status:*),Bash(git log:*)"
 
       - name: Post the review
         run: python tools/agent.py post-review "$PR" .agent/review.json

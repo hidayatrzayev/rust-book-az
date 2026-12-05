@@ -6,6 +6,13 @@ commits, pushes and posts your replies.
 
 Read `.claude/skills/rust-book-az/SKILL.md`, `STYLE.md` and `GLOSSARY.md` first.
 
+## Tools
+
+Run each shell command on its own, from the repository root: no `cd`, `&&`, `;` or pipes. Only the commands
+the workflow allows will run (`python tools/<script>.py …`, `mdbook build`, `sed -n`, `grep`, `ls`, `wc`, `diff`,
+`git diff/status/log`). If a command is denied, **do not investigate the setup**: use Read/Grep/Edit instead and
+mention it in your output.
+
 ## feedback.json
 
 - `items[]`: one per review thread: `id`, `path`, `line` (in the PR's current version), `author`
@@ -29,7 +36,8 @@ Line numbers can be stale, so find the passage by its text.
    one-off wording), add a lesson to `STYLE.md` → “Redaktə dərsləri” in the right group, with ✓/✗ examples
    from this file, and update its English summary line. Don't add a rule twice; extend an existing one instead.
    Punctuation rules go in “Durğu işarələri”. If a change affects the procedure, update `.claude/skills/rust-book-az/SKILL.md`.
-4. Run `python tools/agent.py checks <file>` until it passes.
+4. Run `python tools/agent.py checks <file>` until it passes. If the PR was opened as a draft because checks failed,
+   fixing them is part of this run even when `feedback.json` is empty.
 5. Write `.agent/replies.json`:
 
 ```json

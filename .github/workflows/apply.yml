@@ -47,6 +47,7 @@ jobs:
           case "$head" in translate/*) ;; *) echo "::error::not a translate/* PR"; exit 1;; esac
           gh pr checkout "$PR"
           echo "file=${head#translate/}.md" >> "$GITHUB_OUTPUT"
+          export FILE="${head#translate/}.md"
           echo "branch=$head" >> "$GITHUB_OUTPUT"
           mkdir -p .agent
           gh pr diff "$PR" > .agent/pr.diff
@@ -54,7 +55,8 @@ jobs:
           python - <<'EOF'
           import json, os
           fb = json.load(open(".agent/feedback.json"))
-          todo = [i for i in fb["items"] if i["decision"] in ("apply", "owner-note")] or fb["general"]
+          todo = [i for i in fb["items"] if i["decision"] in ("apply", "owner-note")] or fb["general"] \
+                 or os.system("python tools/agent.py checks \"$FILE\" --no-build > /dev/null 2>&1") != 0
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write(f"todo={'yes' if todo else 'no'}\n")
           EOF
@@ -70,12 +72,16 @@ jobs:
             Read .github/agents/apply.md and follow it exactly.
           claude_args: |
             --model claude-opus-5-5
-            --max-turns 200
+            --max-turns 60
             --permission-mode acceptEdits
-            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,Bash(python tools/:*),Bash(mdbook build:*),Bash(sed -n:*),Bash(grep:*),Bash(ls:*),Bash(git diff:*),Bash(git status:*)"
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,Bash(python tools/agent.py:*),Bash(python tools/status.py:*),Bash(python tools/glossary.py:*),Bash(python tools/check_chapter.py:*),Bash(python tools/check_listings.py:*),Bash(mdbook build:*),Bash(sed -n:*),Bash(grep:*),Bash(ls:*),Bash(wc:*),Bash(diff:*),Bash(git diff:*),Bash(git status:*),Bash(git log:*)"
 
       - name: Checks
-        run: python tools/agent.py checks "${{ steps.prep.outputs.file }}"
+        id: checks
+        continue-on-error: true # never discard the work: push anyway and report
+        run: |
+          set -o pipefail
+          python tools/agent.py checks "${{ steps.prep.outputs.file }}" 2>&1 | tee .agent/checks.txt
 
       - name: Only allowed paths changed
         run: python tools/agent.py guard apply
@@ -89,6 +95,14 @@ jobs:
           git push origin "HEAD:${{ steps.prep.outputs.branch }}"
           gh workflow run ci.yml --ref "${{ steps.prep.outputs.branch }}"
 
+      - name: Draft with passing checks → ready for review
+        if: steps.checks.outcome == 'success'
+        run: |
+          if [ "$(gh pr view "$PR" --json isDraft -q .isDraft)" = "true" ]; then
+            gh pr ready "$PR"
+            gh workflow run review.yml -f pr="$PR"
+          fi
+
       - name: Reply in threads
         if: steps.prep.outputs.todo == 'yes'
         run: python tools/agent.py post-replies "$PR" .agent/feedback.json .agent/replies.json
@@ -97,6 +111,14 @@ jobs:
         if: steps.prep.outputs.todo == 'no'
         run: |
           gh pr comment "$PR" --body "Tətbiq ediləcək qərar tapılmadı: 👍 verilmiş və ya sizin yazdığınız yeni qeyd yoxdur."
+
+      - name: Report failing checks
+        if: steps.checks.outcome != 'success'
+        run: |
+          { printf '⚠️ Yoxlamalar keçmədi (dəyişikliklər push olunub). Yenidən `/apply` yazın və ya əl ilə düzəldin.\n\n```\n'
+            grep -v "Compiling\|Downloaded\|Downloading\|INFO" .agent/checks.txt | tail -40
+            printf '```\n'; } > .agent/checks-comment.md
+          gh pr comment "$PR" --body-file .agent/checks-comment.md
 
       - name: Done
         if: success()

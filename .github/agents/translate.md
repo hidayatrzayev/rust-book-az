@@ -3,6 +3,13 @@
 You run in GitHub Actions with no human to ask. Your job is to translate **exactly one file**,
 which is named in the prompt as `FILE`. The workflow handles git, the PR and the review. You only edit files.
 
+## Tools
+
+Run each shell command on its own, from the repository root: no `cd`, `&&`, `;` or pipes. Only the commands
+the workflow allows will run (`python tools/<script>.py …`, `mdbook build`, `sed -n`, `grep`, `ls`, `wc`, `diff`,
+`git diff/status/log`). If a command is denied, **do not investigate the setup**: use Read/Grep/Edit instead and
+mention it in your output.
+
 ## Read first, in full
 
 1. `.claude/skills/rust-book-az/SKILL.md`, the procedure. Follow it step by step.

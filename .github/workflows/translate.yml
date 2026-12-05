@@ -51,35 +51,49 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          show_full_output: true # TEMP: debugging the first run
           prompt: |
             FILE=${{ inputs.file }}
             Read .github/agents/translate.md and follow it exactly for this FILE.
           claude_args: |
             --model claude-opus-5-5
-            --max-turns 200
+            --max-turns 80
             --permission-mode acceptEdits
-            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,Bash(python tools/:*),Bash(mdbook build:*),Bash(sed -n:*),Bash(grep:*),Bash(ls:*),Bash(git diff:*),Bash(git status:*)"
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,Bash(python tools/agent.py:*),Bash(python tools/status.py:*),Bash(python tools/glossary.py:*),Bash(python tools/check_chapter.py:*),Bash(python tools/check_listings.py:*),Bash(mdbook build:*),Bash(sed -n:*),Bash(grep:*),Bash(ls:*),Bash(wc:*),Bash(diff:*),Bash(git diff:*),Bash(git status:*),Bash(git log:*)"
 
       - name: Checks
-        run: python tools/agent.py checks "$FILE"
+        id: checks
+        continue-on-error: true # never discard the translation: failing checks → draft PR
+        run: |
+          set -o pipefail
+          python tools/agent.py checks "$FILE" 2>&1 | tee .agent/checks.txt
 
       - name: Only allowed paths changed
         run: python tools/agent.py guard translate
 
       - name: Commit, push, open PR
         id: pr
+        env:
+          CHECKS: ${{ steps.checks.outcome }}
         run: |
           test -s .agent/pr-body.md || echo "Tərcümə: \`$FILE\`" > .agent/pr-body.md
+          draft=""
+          if [ "$CHECKS" != "success" ]; then
+            draft="--draft"
+            { printf '\n\n## ⚠️ Yoxlamalar keçmədi\n\nReview başlamadı. Düzəltmək üçün `/apply` yazın (və ya əl ilə düzəldin).\n\n```\n'
+              grep -v "Compiling\|Downloaded\|Downloading\|INFO" .agent/checks.txt | tail -40
+              printf '```\n'; } >> .agent/pr-body.md
+          fi
           git add -A
           git commit -m "translate: $FILE (qaralama)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
           git push -u origin "${{ steps.pre.outputs.branch }}"
           printf '\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n' >> .agent/pr-body.md
-          url=$(gh pr create --base main --head "${{ steps.pre.outputs.branch }}" \
+          url=$(gh pr create $draft --base main --head "${{ steps.pre.outputs.branch }}" \
                 --title "Tərcümə: $FILE" --body-file .agent/pr-body.md)
           echo "number=${url##*/}" >> "$GITHUB_OUTPUT"
 
       - name: Dispatch review and CI
         run: |
-          gh workflow run review.yml -f pr="${{ steps.pr.outputs.number }}"
           gh workflow run ci.yml --ref "${{ steps.pre.outputs.branch }}"
+          if [ "${{ steps.checks.outcome }}" = "success" ]; then
+            gh workflow run review.yml -f pr="${{ steps.pr.outputs.number }}"
+          fi

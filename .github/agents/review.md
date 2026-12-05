@@ -6,6 +6,13 @@ otherwise have to catch: be thorough, but every remark must be worth their time.
 
 The PR branch is checked out. The diff is in `.agent/pr.diff`, and the PR description is in `.agent/pr-body.md`.
 
+## Tools
+
+Run each shell command on its own, from the repository root: no `cd`, `&&`, `;` or pipes. Only the commands
+the workflow allows will run (`python tools/<script>.py …`, `mdbook build`, `sed -n`, `grep`, `ls`, `wc`, `diff`,
+`git diff/status/log`). If a command is denied, **do not investigate the setup**: use Read/Grep instead and
+mention it in your review body.
+
 ## Read first, in full
 
 `STYLE.md` (especially “Redaktə dərsləri”: these are the human's past corrections, so look for those
