@@ -9,13 +9,16 @@ Bu əlavə kitabda işlənən texniki terminlərin Azərbaycanca və ingiliscə 
 | axın | thread |
 | alət | tool |
 | alt xətt | underscore |
+| annotasiya | annotation |
 | arqument | argument |
 | asılılıq | dependency |
 | associated function (əlaqəli funksiya) *(ingiliscə qalır)* | associated function |
 | async / await *(ingiliscə qalır)* | async / await |
 | aşağı səviyyəli | low-level |
 | atribut | attribute |
+| bağlamaq | bind |
 | baq | bug |
+| başlanğıc dəyəri | seed |
 | bençmark | benchmark |
 | bərpa olunan xəta | recoverable error |
 | bərpa olunmayan xəta | unrecoverable error |
@@ -23,6 +26,7 @@ Bu əlavə kitabda işlənən texniki terminlərin Azərbaycanca və ingiliscə 
 | binar fayl | binary |
 | borrowing (borc alma) *(ingiliscə qalır)* | borrowing |
 | borrow checker (borc yoxlayıcısı) *(ingiliscə qalır)* | borrow checker |
+| boşluq simvolu | whitespace |
 | brauzer | browser |
 | budaq | branch |
 | build *(ingiliscə qalır)* | build |
@@ -31,7 +35,9 @@ Bu əlavə kitabda işlənən texniki terminlərin Azərbaycanca və ingiliscə 
 | commit heşi | commit hash |
 | concurrency (eyni vaxtlılıq) *(ingiliscə qalır)* | concurrency |
 | crate *(ingiliscə qalır)* | crate |
+| çağırmaq | call (a function) |
 | çoxaxınlı | multithreaded |
+| çökmək | crash |
 | daxili (embedded) qurğu | embedded device |
 | dangling reference (boşda qalan istinad) *(ingiliscə qalır)* | dangling reference |
 | data | data |
@@ -43,15 +49,18 @@ Bu əlavə kitabda işlənən texniki terminlərin Azərbaycanca və ingiliscə 
 | developer | developer |
 | dəyər | value |
 | dəyişən | variable |
+| diapazon | range |
 | dilim | slice |
 | dinamik proqramlaşdırma dili | dynamic language |
 | direktoriya | directory |
 | dokumentasiya | documentation |
 | dövr | loop |
 | drop | drop |
+| düzəliş (patch) versiyası | patch release |
 | ekosistem | ecosystem |
 | ekrana çıxarmaq | print |
 | elan | declaration |
+| emal etmək | handle (an error, input) |
 | enum *(ingiliscə qalır)* | enum |
 | ev direktoriyası | home directory |
 | əhatə dairəsi | scope |
@@ -68,6 +77,7 @@ Bu əlavə kitabda işlənən texniki terminlərin Azərbaycanca və ingiliscə 
 | future *(ingiliscə qalır)* | future |
 | generasiya etmək | generate |
 | generic *(ingiliscə qalır)* | generic |
+| handle (tutacaq) *(ingiliscə qalır)* | handle |
 | heap *(ingiliscə qalır)* | heap |
 | heş cədvəli | hash map |
 | xəta | error |
@@ -77,9 +87,15 @@ Bu əlavə kitabda işlənən texniki terminlərin Azərbaycanca və ingiliscə 
 | idiom | idiom |
 | ifadə | expression |
 | immutable (dəyişə bilməyən) *(ingiliscə qalır)* | immutable |
+| import *(ingiliscə qalır)* | import |
+| input (daxil edilən məlumat) *(ingiliscə qalır)* | input |
+| instansiya | instance |
 | inteqrasiya olunmuş inkişaf mühiti (IDE) | integrated development environment (IDE) |
 | istinad | reference |
+| işarəsiz | unsigned |
+| iterasiya | iteration |
 | iterator | iterator |
+| karetka qayıdışı | carriage return |
 | keş | cache |
 | kitabxana | library |
 | klonlama | clone |
@@ -94,6 +110,7 @@ Bu əlavə kitabda işlənən texniki terminlərin Azərbaycanca və ingiliscə 
 | kopyalama | copy |
 | kök direktoriya | top-level directory |
 | qaytarılan dəyər | return value |
+| qol | arm |
 | quraşdırmaq | install |
 | legacy kod | legacy code |
 | lifetime (ömür müddəti) *(ingiliscə qalır)* | lifetime |
@@ -128,6 +145,8 @@ Bu əlavə kitabda işlənən texniki terminlərin Azərbaycanca və ingiliscə 
 | panic *(ingiliscə qalır)* | panic |
 | paralellik | parallelism |
 | parametr | parameter |
+| placeholder (yer tutucu) *(ingiliscə qalır)* | placeholder |
+| prelude (avtomatik import olunanlar) *(ingiliscə qalır)* | prelude |
 | private (gizli) *(ingiliscə qalır)* | private |
 | problemlərin aradan qaldırılması | troubleshooting |
 | production | production |
@@ -141,9 +160,11 @@ Bu əlavə kitabda işlənən texniki terminlərin Azərbaycanca və ingiliscə 
 | refaktorinq | refactoring |
 | reliz | release |
 | repozitoriya | repository |
+| reyestr | registry |
 | Rust-çı | Rustacean |
 | sabit | constant |
 | sahə | field |
+| Semantik Versiyalaşdırma | Semantic Versioning |
 | sətir | string |
 | shadowing (kölgələmə) *(ingiliscə qalır)* | shadowing |
 | shell *(ingiliscə qalır)* | shell |
@@ -167,6 +188,7 @@ Bu əlavə kitabda işlənən texniki terminlərin Azərbaycanca və ingiliscə 
 | task *(ingiliscə qalır)* | task |
 | test | test |
 | tip | type |
+| tip çıxarışı | type inference |
 | töhfə vermək | contribute |
 | trait *(ingiliscə qalır)* | trait |
 | trait bound (trait məhdudiyyəti) *(ingiliscə qalır)* | trait bound |
@@ -181,7 +203,9 @@ Bu əlavə kitabda işlənən texniki terminlərin Azərbaycanca və ingiliscə 
 | yaddaş | memory |
 | yaddaş təhlükəsizliyi | memory safety |
 | yeniləmək | update |
+| yeni sətir simvolu | newline |
 | yol | path |
 | yükləmək | download |
 | zibil toplama | garbage collection |
 | zibil toplayıcı | garbage collector |
+| `// --ixtisar--` | snip (`// --snip--`) |

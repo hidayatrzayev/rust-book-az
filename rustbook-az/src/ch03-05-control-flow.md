@@ -393,5 +393,5 @@ do the following:
 When you’re ready to move on, we’ll talk about a concept in Rust that _doesn’t_
 commonly exist in other programming languages: ownership.
 
-[comparing-the-guess-to-the-secret-number]: ch02-00-guessing-game-tutorial.html#comparing-the-guess-to-the-secret-number
-[quitting-after-a-correct-guess]: ch02-00-guessing-game-tutorial.html#quitting-after-a-correct-guess
+[comparing-the-guess-to-the-secret-number]: ch02-00-guessing-game-tutorial.html#təxmini-gizli-ədədlə-müqayisə-etmək
+[quitting-after-a-correct-guess]: ch02-00-guessing-game-tutorial.html#düzgün-təxmindən-sonra-oyundan-çıxmaq

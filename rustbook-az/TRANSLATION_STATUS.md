@@ -21,7 +21,7 @@ faylı `KÖHNƏLİB` kimi göstərir.
 | ch01-01-installation.md | yoxlanılıb | 694f77579a5acd597f78a697a70a5a043e15ff62 |
 | ch01-02-hello-world.md | yoxlanılıb | d46785983db2d2f94ca3d571db2cfbad0f5ad3e6 |
 | ch01-03-hello-cargo.md | qaralama | 369386fefd1138cbdf50ae628bae1ffc4ffce669 |
-| ch02-00-guessing-game-tutorial.md | başlanmayıb | 8cc0cb138998ee0502504ca1247b51de9161197c |
+| ch02-00-guessing-game-tutorial.md | qaralama | 8cc0cb138998ee0502504ca1247b51de9161197c |
 | ch03-00-common-programming-concepts.md | başlanmayıb | 9cc190796f28505c7a9a9cacea42f50d895ff3bd |
 | ch03-01-variables-and-mutability.md | başlanmayıb | 9cc190796f28505c7a9a9cacea42f50d895ff3bd |
 | ch03-02-data-types.md | başlanmayıb | 1640c496c1c3fe85dde48f7f94c06b2ff8d267fc |
