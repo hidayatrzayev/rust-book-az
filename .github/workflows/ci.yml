@@ -1,7 +1,6 @@
 name: CI
 on:
-  push:
-  pull_request:
+  push: # covers branches of this repo, incl. PR branches (pull_request runs from bot PRs need manual approval)
   workflow_dispatch: # agents dispatch CI for their branches (pushes made with GITHUB_TOKEN don't trigger `push`)
 
 env:
