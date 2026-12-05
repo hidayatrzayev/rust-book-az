@@ -83,6 +83,8 @@ jobs:
               grep -v "Compiling\|Downloaded\|Downloading\|INFO" .agent/checks.txt | tail -40
               printf '```\n'; } >> .agent/pr-body.md
           fi
+          # claude-code-action pointed origin at its own app token and revoked it at the end
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
           git add -A
           git commit -m "translate: $FILE (qaralama)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
           git push -u origin "${{ steps.pre.outputs.branch }}"

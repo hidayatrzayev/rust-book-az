@@ -88,6 +88,8 @@ jobs:
 
       - name: Commit and push
         run: |
+          # claude-code-action pointed origin at its own app token and revoked it at the end
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
           git add -A
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "review: ${{ steps.prep.outputs.file }} — apply decisions from #$PR" \
