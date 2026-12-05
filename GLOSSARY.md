@@ -19,7 +19,7 @@ Hər ingilis texniki termininin **bir** Azərbaycanca qarşılığı var və bü
 | ------- | ------------ | ---- | ------ |
 | variable | dəyişən | Hamının işlətdiyi termin. | təsdiqlənib |
 | mutable | —saxlanılır— (dəyişə bilən) | `mut`. İngiliscə qalır, ilk işlənmədə Azərbaycanca qarşılığı mötərizədə verilir: *mutable (dəyişə bilən)*. | təsdiqlənib |
-| immutable | —saxlanılır— (dəyişə bilməyən) | İngiliscə qalır: *immutable (dəyişə bilməyən)*. Rust-da dəyişənlər defolt olaraq belədir. | təsdiqlənib |
+| immutable | —saxlanılır— (dəyişə bilməyən) | İngiliscə qalır: *immutable (dəyişə bilməyən)*. Rust-da dəyişənlər başqa göstəriş verilmədikdə belədir. | təsdiqlənib |
 | mutability | —saxlanılır— (dəyişə bilmə) | İngiliscə qalır, çünki *mutable*/*immutable* də belədir. 3-cü fəsil başlığı: "Mutability (dəyişə bilmə)". | təsdiqlənib |
 | constant | sabit | `const`. | təsdiqlənib |
 | shadowing | —saxlanılır— (kölgələmə) | Rust-a məxsus: eyni adlı yeni dəyişənin köhnəsini "kölgədə qoyması". | təsdiqlənib |
@@ -203,3 +203,5 @@ Hər ingilis texniki termininin **bir** Azərbaycanca qarşılığı var və bü
 | team | komanda | [gündəlik] *Rust komandası* (the Rust team). *komanda* həm də command deməkdir; məna kontekstdən aydın olur. | təsdiqlənib |
 | detail | detal | [gündəlik] *üç vacib detal*, *aşağı səviyyəli detallar*, *mövzunun detallarına girmək*. *təfərrüat* işlədilmir. *for details, see …* → *ətraflı məlumat üçün … baxın*. | təsdiqlənib |
 | pass (an argument) | ötürmək | [gündəlik] *`println!`-ə arqument kimi ötürürük*, *funksiyaya istinad ötürmək*. *move* (sahiblik) isə isim kimi *ötürmə* (bax *move*); məna kontekstdən aydın olur. | təsdiqlənib |
+| default | defolt | [gündəlik] Texniki isim/sifət kimi: *defolt dəyər*, *defolt realizasiya*, `Default` trait-i. Mətndə *by default* mümkün olduqda təsviri ifadə ilə verilir: *başqa göstəriş verilmədikdə* (✗ *defolt olaraq*). *standart* işlədilmir (standard → *standart kitabxana* ilə qarışır); *susmaya görə* rus dilindən kalkadır. | təsdiqlənib |
+| development | proqram üzərində işləmək | [gündəlik] Proqram təminatı prosesi mənasında təsviri ifadə ilə verilir: *one for development* → *proqram üzərində işlədiyiniz mərhələ üçün*. *inkişaf* (“böyümə”) yalnız hazır birləşmədə: *inteqrasiya olunmuş inkişaf mühiti (IDE)*. Cargo-nun `dev` profili və *development dependencies* (14-cü fəsil) kodda/adda olduğu kimi qalır; mətndə izahı bu sətrə uyğun. | təsdiqlənib |

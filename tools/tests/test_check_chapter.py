@@ -166,3 +166,18 @@ def test_inline_code_may_be_repeated_but_not_added():
     assert compare("`rustup` ilə quraşdırın. `cargo` alətdir.", en)
     # and losing it entirely is still an error
     assert compare("Quraşdırın.", en)
+
+
+def test_inline_code_repeat_may_be_dropped():
+    en = "Using `cargo run` is easier, so most use `cargo run`."
+    # keeping one mention of code the English repeats is fine
+    assert compare("Çoxu `cargo run`-dan istifadə edir, çünki rahatdır.", en) == []
+    # dropping it entirely is still an error
+    assert compare("Çoxu bundan istifadə edir.", en)
+
+
+def test_inline_code_line_break_is_a_space():
+    # a code span broken across lines renders the same as one with a space
+    en = "Run `cargo\nbuild` first."
+    assert compare("Əvvəlcə `cargo build` işə salın.", en) == []
+    assert compare("Əvvəlcə `cargo  build` işə salın.", en)  # other changes still count

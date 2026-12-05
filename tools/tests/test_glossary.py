@@ -265,3 +265,15 @@ def test_ambiguous_term_skips_first_use_rule():
     assert [i.message.split("`")[1] for i in issues] == ["Kompilyator"]
     # English left in prose is still flagged
     assert [i.kind for i in lint("Bu string-dir.", terms)] == ["ingilis"]
+
+
+def test_spelled_out_abbreviation_gloss_ok():
+    # "(Integrated Development Environment, IDE)" glosses the IDE term; "development" inside it is not prose
+    terms = [
+        Term("integrated development environment (IDE)", "inteqrasiya olunmuş inkişaf mühiti (IDE)"),
+        Term("development", "proqram üzərində işləmək", note="[gündəlik]"),
+    ]
+    md = "inteqrasiya olunmuş inkişaf mühiti (Integrated\n  Development Environment, IDE) var."
+    assert [i.kind for i in lint(md, terms)] == []
+    # the same word in plain prose is still flagged
+    assert "ingilis" in [i.kind for i in lint("Bu development üçündür.", terms)]

@@ -195,6 +195,8 @@ def lint(md: str, terms: list[Term], seen: set[str] | None = None, first_use: bo
     seen = set() if seen is None else seen
     issues: list[Issue] = []
     en_terms = {fold(t.en) for t in terms} | {fold(t.gloss) for t in terms if t.gloss}
+    # "integrated development environment (IDE)" is glossed as "(Integrated Development Environment, IDE)"
+    en_terms |= {re.sub(r"\s*\([^)]*\)$", "", e) for e in en_terms}
     masked = mask_protected(md, en_terms)
     folded = fold(masked)
     original = fold(md)

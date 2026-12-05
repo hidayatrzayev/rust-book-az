@@ -36,6 +36,7 @@ Bu əlavə kitabda işlənən texniki terminlərin Azərbaycanca və ingiliscə 
 | dangling reference (boşda qalan istinad) *(ingiliscə qalır)* | dangling reference |
 | data strukturu | data structure |
 | debug *(ingiliscə qalır)* | debug |
+| defolt | default |
 | derive edilə bilən trait | derivable trait |
 | detal | detail |
 | developer | developer |
@@ -132,6 +133,7 @@ Bu əlavə kitabda işlənən texniki terminlərin Azərbaycanca və ingiliscə 
 | profil | profile |
 | proqramlaşdırma interfeysi (API) | application programming interface (API) |
 | proqram təminatı | software |
+| proqram üzərində işləmək | development |
 | prompt *(ingiliscə qalır)* | prompt |
 | public (açıq) *(ingiliscə qalır)* | public |
 | realizasiya | implementation |

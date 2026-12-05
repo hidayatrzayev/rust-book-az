@@ -3,7 +3,8 @@
 
 Protected items: fenced code blocks (comments may be translated: `//` etc. in `rust` fences,
 `%= … =%` in `cmd` fences, ` # …` after a `$ `/`> ` prompt in shell fences),
-inline code, `{{#...}}` directives, `<Listing>` tags (except the caption text),
+inline code (repeats may be added or dropped; a line break inside it counts as a space),
+`{{#...}}` directives, `<Listing>` tags (except the caption text),
 link targets (the `#anchor` part is checked against the az headings instead),
 `<!-- ignore -->` markers and `<a id>` anchors.
 """
@@ -157,6 +158,9 @@ def heading_anchors(md: str) -> set[str]:
 
 
 def _normalise(kind: str, text: str) -> str:
+    if kind == "inline_code":
+        # a line break inside a code span renders as a space (plus any blockquote/indent prefix)
+        return re.sub(r"\n[ \t>]*", " ", text)
     if kind == "listing_tag":
         return CAPTION_RE.sub("", text)
     if kind == "link_target":
@@ -191,6 +195,8 @@ def compare(az_md: str, en_md: str) -> list[str]:
         else:
             ca, ce = Counter(a), Counter(e)
             for t in (ce - ca):
+                if kind == "inline_code" and t in ca:
+                    continue  # dropping a repeat is fine as long as the code still appears
                 problems.append(f"{kind}: missing or changed in az: {_short(t)}")
             for t in (ca - ce):
                 if kind == "inline_code" and t in ce:
