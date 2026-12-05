@@ -10,7 +10,8 @@ you: 👍 / 👎 the reviewer's comments, add your own comments (inline or gener
   └─ apply.yml       Claude applies: your remarks + 👍'd ones (a reply from you in a thread wins over the
                      suggestion), skips 👎'd, records lessons in STYLE.md / GLOSSARY.md, replies per thread
 you: final look → more remarks + /apply again, or Approve
-  └─ approve.yml     sets FILE to `yoxlanılıb` on the branch → you merge → Pages deploys
+  └─ approve.yml     sets FILE to `yoxlanılıb`, squash-merges, deploys Pages. It only comments instead of
+                     merging when branch CI isn't green, the PR adds `təklif` glossary rows, or there's a conflict
 ```
 
 ## One-time setup
@@ -33,7 +34,7 @@ you: final look → more remarks + /apply again, or Approve
 | Add your own remark | Inline comment on the line, or a general PR comment |
 | Hand over to the translator | Comment `/apply` (👀 = started, 🚀 = done; a failure posts a link to the run) |
 | Re-run the reviewer | `gh workflow run review.yml -f pr=<n>` |
-| Finish | Approve (sets `yoxlanılıb`), then merge |
+| Finish | Approve: sets `yoxlanılıb`, merges, deploys (or comments why it didn't merge) |
 
 Remarks with no 👍/👎 and no reply are left alone and get a reply saying so. A second `/apply` only
 looks at threads that are new or where you wrote after the translator's last reply.

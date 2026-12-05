@@ -1,7 +1,8 @@
 name: Mark reviewed on approval
 
-# When the repo owner approves a translate/* PR, set the file to `yoxlanılıb` on the PR branch.
-# This is the human's own action, so the rule "only a human marks yoxlanılıb" still holds. Merge afterwards.
+# When the repo owner approves a translate/* PR: set the file to `yoxlanılıb` on the PR branch (the human's own
+# action, so "only a human marks yoxlanılıb" holds), then squash-merge and deploy, unless something is unsafe:
+# CI on the branch not green, `təklif` glossary rows added by the PR, or a merge conflict. Then it comments instead.
 
 on:
   pull_request_review:
@@ -10,6 +11,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 jobs:
   mark:
@@ -33,6 +35,21 @@ jobs:
         with:
           book: "false"
 
+      - name: Safe to merge?
+        id: safe
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          reasons=""
+          ci=$(gh run list --workflow ci.yml --branch "$BRANCH" --limit 10 --json conclusion \
+               -q '[.[] | select(.conclusion != "action_required" and .conclusion != "skipped")][0].conclusion')
+          [ "$ci" = "success" ] || reasons="$reasons\n- branch-də son CI: \`${ci:-yoxdur}\` (\`success\` olmalıdır)"
+          if gh pr diff "$PR" | grep -E '^\+\|.*\| *təklif *\| *$' > .terms; then
+            reasons="$reasons\n- PR \`təklif\` statuslu termin(lər) əlavə edir; əvvəlcə qərar verin (şərh + \`/apply\`):\n\`\`\`\n$(cat .terms)\n\`\`\`"
+          fi
+          rm -f .terms
+          printf 'reasons<<EOF\n%b\nEOF\n' "$reasons" >> "$GITHUB_OUTPUT"
+
       - name: Set yoxlanılıb, commit, push
         run: |
           file="${BRANCH#translate/}.md"
@@ -41,4 +58,22 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "status: $file yoxlanılıb (approved in #${{ github.event.pull_request.number }})"
           git push origin "HEAD:$BRANCH"
-          gh pr comment "${{ github.event.pull_request.number }}" --body "✅ \`$file\` → \`yoxlanılıb\`. Merge edə bilərsiniz."
+
+      - name: Merge and deploy
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          REASONS: ${{ steps.safe.outputs.reasons }}
+        run: |
+          file="${BRANCH#translate/}.md"
+          if [ -n "$(echo "$REASONS" | tr -d '[:space:]')" ]; then
+            printf '✅ `%s` → `yoxlanılıb`, amma avtomatik merge edilmədi:\n%s\n\nDüzəldib yenidən Approve edin və ya əl ilə merge edin.\n' "$file" "$REASONS" > .msg
+            gh pr comment "$PR" --body-file .msg
+            exit 0
+          fi
+          if ! gh pr merge "$PR" --squash --delete-branch --subject "Tərcümə: $file (#$PR)"; then
+            gh pr comment "$PR" --body "✅ \`$file\` → \`yoxlanılıb\`, amma merge alınmadı (konflikt?). Əl ilə merge edin."
+            exit 1
+          fi
+          # a merge made with GITHUB_TOKEN does not trigger the push workflow on main: deploy explicitly
+          gh workflow run ci.yml --ref main
+          gh pr comment "$PR" --body "✅ \`$file\` → \`yoxlanılıb\`, merge olundu; CI/Pages deploy başladı."
