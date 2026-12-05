@@ -34,6 +34,7 @@ Bu əlavə kitabda işlənən texniki terminlərin Azərbaycanca və ingiliscə 
 | çoxaxınlı | multithreaded |
 | daxili (embedded) qurğu | embedded device |
 | dangling reference (boşda qalan istinad) *(ingiliscə qalır)* | dangling reference |
+| data | data |
 | data strukturu | data structure |
 | debug *(ingiliscə qalır)* | debug |
 | defolt | default |
@@ -182,3 +183,5 @@ Bu əlavə kitabda işlənən texniki terminlərin Azərbaycanca və ingiliscə 
 | yeniləmək | update |
 | yol | path |
 | yükləmək | download |
+| zibil toplama | garbage collection |
+| zibil toplayıcı | garbage collector |
