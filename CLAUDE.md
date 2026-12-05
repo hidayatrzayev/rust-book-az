@@ -32,7 +32,8 @@ GLOSSARY.md           term table; STYLE.md style rules
   order within a chapter. Normally done by the agent pipeline in GitHub Actions: translate → review → human
   👍/👎 + `/apply` → approve → merge (see `docs/agents.md`). By hand, follow the same branch/PR shape.
 - Review fixes to merged files, glossary/style changes and tooling go straight to `main`.
-- Pages deploys from `main` only after all CI checks pass.
+- Pages (served from the `gh-pages` branch) deploys from `main` only after all CI checks pass. Every CI run on a branch
+  with an open PR also publishes a preview at `pr/<file>/` and comments its link on the PR (`tools/pages_deploy.sh`).
 
 ## Commands
 
