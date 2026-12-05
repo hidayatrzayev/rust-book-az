@@ -2,6 +2,7 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch: # agents dispatch CI for their branches (pushes made with GITHUB_TOKEN don't trigger `push`)
 
 env:
   MDBOOK_VERSION: 0.5.1

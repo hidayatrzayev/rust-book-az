@@ -1,0 +1,84 @@
+name: Translate subchapter
+
+# Start: Actions → "Translate subchapter" → Run workflow, or
+#   gh workflow run translate.yml -f file=ch02-00-guessing-game-tutorial.md
+# Drafts ONE file on translate/<file>, opens a PR, then dispatches the review and CI
+# (a PR or push made with GITHUB_TOKEN does not trigger other workflows; workflow_dispatch does).
+
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "File in rustbook-az/src, e.g. ch02-00-guessing-game-tutorial.md"
+        required: true
+
+concurrency:
+  group: translate-${{ inputs.file }}
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  id-token: write
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      FILE: ${{ inputs.file }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+          fetch-depth: 0
+
+      - uses: ./.github/actions/setup
+
+      - name: Preflight (status, chapter order, branch)
+        id: pre
+        run: |
+          branch=$(python tools/agent.py preflight "$FILE")
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            echo "::error::$branch already exists"; exit 1
+          fi
+          git switch -c "$branch"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          mkdir -p .agent
+
+      - name: Translate (Claude)
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            FILE=${{ inputs.file }}
+            Read .github/agents/translate.md and follow it exactly for this FILE.
+          claude_args: |
+            --model claude-opus-5-5
+            --max-turns 200
+            --permission-mode acceptEdits
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,Bash(python tools/:*),Bash(mdbook build:*),Bash(sed -n:*),Bash(grep:*),Bash(ls:*),Bash(git diff:*),Bash(git status:*)"
+
+      - name: Checks
+        run: python tools/agent.py checks "$FILE"
+
+      - name: Only allowed paths changed
+        run: python tools/agent.py guard translate
+
+      - name: Commit, push, open PR
+        id: pr
+        run: |
+          test -s .agent/pr-body.md || echo "Tərcümə: \`$FILE\`" > .agent/pr-body.md
+          git add -A
+          git commit -m "translate: $FILE (qaralama)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+          git push -u origin "${{ steps.pre.outputs.branch }}"
+          printf '\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n' >> .agent/pr-body.md
+          url=$(gh pr create --base main --head "${{ steps.pre.outputs.branch }}" \
+                --title "Tərcümə: $FILE" --body-file .agent/pr-body.md)
+          echo "number=${url##*/}" >> "$GITHUB_OUTPUT"
+
+      - name: Dispatch review and CI
+        run: |
+          gh workflow run review.yml -f pr="${{ steps.pr.outputs.number }}"
+          gh workflow run ci.yml --ref "${{ steps.pre.outputs.branch }}"

@@ -1,0 +1,35 @@
+name: Book toolchain
+description: Python, and optionally Rust + mdBook for `mdbook build rustbook-az` (its preprocessors run via cargo).
+inputs:
+  book:
+    description: Install Rust and mdBook too
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install Rust
+      if: inputs.book == 'true'
+      shell: bash
+      run: |
+        rustup set profile minimal
+        rustup toolchain install 1.99
+        rustup default 1.99
+
+    - name: Install mdBook
+      if: inputs.book == 'true'
+      shell: bash
+      run: |
+        mkdir -p "$RUNNER_TEMP/bin"
+        curl -sSL https://github.com/rust-lang/mdBook/releases/download/v0.5.1/mdbook-v0.5.1-x86_64-unknown-linux-gnu.tar.gz \
+          | tar -xz --directory="$RUNNER_TEMP/bin"
+        echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+    - name: Git identity for agent commits
+      shell: bash
+      run: |
+        git config --global user.name "github-actions[bot]"
+        git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"

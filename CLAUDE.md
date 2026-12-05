@@ -13,7 +13,8 @@ rustbook-az/
   src/                translated .md (same file names as English; untranslated ones are English copies)
   listings/           copy of English listings; only comment text may differ
   TRANSLATION_STATUS.md   per file: başlanmayıb / qaralama / yoxlanılıb + English commit
-tools/                check scripts + tests (Python 3.11+, stdlib; pytest for tests)
+tools/                check scripts + tests (Python 3.11+, stdlib; pytest for tests); agent.py = agent pipeline helpers
+.github/agents/       instructions for the translate / review / apply agents (docs/agents.md)
 GLOSSARY.md           term table; STYLE.md style rules
 .github/workflows/ci.yml   checks, build, Pages deploy
 ```
@@ -27,9 +28,10 @@ GLOSSARY.md           term table; STYLE.md style rules
 
 ## Git workflow
 
-- New chapter drafts go on a branch (`translate/chNN`) and a PR, so the human reviews the draft in the
-  PR diff and it reaches the live site only when merged.
-- Review fixes, glossary/style changes and tooling go straight to `main`.
+- **One PR per subchapter file**: `translate/<file>` (e.g. `translate/ch02-00-guessing-game-tutorial`), in book
+  order within a chapter. Normally done by the agent pipeline in GitHub Actions: translate → review → human
+  👍/👎 + `/apply` → approve → merge (see `docs/agents.md`). By hand, follow the same branch/PR shape.
+- Review fixes to merged files, glossary/style changes and tooling go straight to `main`.
 - Pages deploys from `main` only after all CI checks pass.
 
 ## Commands

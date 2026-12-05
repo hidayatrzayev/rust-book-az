@@ -1,0 +1,44 @@
+name: Mark reviewed on approval
+
+# When the repo owner approves a translate/* PR, set the file to `yoxlanılıb` on the PR branch.
+# This is the human's own action, so the rule "only a human marks yoxlanılıb" still holds. Merge afterwards.
+
+on:
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  mark:
+    if: >-
+      github.event.review.state == 'approved' &&
+      github.event.review.user.login == github.repository_owner &&
+      startsWith(github.event.pull_request.head.ref, 'translate/') &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: ${{ github.event.pull_request.head.ref }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          submodules: true
+          fetch-depth: 0
+
+      - uses: ./.github/actions/setup
+        with:
+          book: "false"
+
+      - name: Set yoxlanılıb, commit, push
+        run: |
+          file="${BRANCH#translate/}.md"
+          python tools/status.py set "$file" yoxlanılıb
+          git add rustbook-az/TRANSLATION_STATUS.md
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "status: $file yoxlanılıb (approved in #${{ github.event.pull_request.number }})"
+          git push origin "HEAD:$BRANCH"
+          gh pr comment "${{ github.event.pull_request.number }}" --body "✅ \`$file\` → \`yoxlanılıb\`. Merge edə bilərsiniz."

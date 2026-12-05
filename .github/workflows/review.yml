@@ -1,0 +1,61 @@
+name: Review translation PR
+
+# Dispatched by translate.yml. Re-run by hand: gh workflow run review.yml -f pr=<number>
+# Claude writes .agent/review.json; tools/agent.py posts it as one PR review with inline comments.
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: PR number
+        required: true
+
+concurrency:
+  group: review-${{ inputs.pr }}
+
+permissions:
+  contents: read
+  pull-requests: write
+  id-token: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PR: ${{ inputs.pr }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+          fetch-depth: 0
+
+      - uses: ./.github/actions/setup
+        with:
+          book: "false"
+
+      - name: Check out the PR and save its diff
+        run: |
+          head=$(gh pr view "$PR" --json headRefName -q .headRefName)
+          case "$head" in translate/*) ;; *) echo "::error::not a translate/* PR"; exit 1;; esac
+          gh pr checkout "$PR"
+          mkdir -p .agent
+          gh pr diff "$PR" > .agent/pr.diff
+          gh pr view "$PR" --json body -q .body > .agent/pr-body.md
+
+      - name: Review (Claude)
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            PR=${{ inputs.pr }}
+            Read .github/agents/review.md and follow it exactly for this PR.
+          claude_args: |
+            --model claude-opus-5-5
+            --max-turns 120
+            --permission-mode acceptEdits
+            --allowedTools "Read,Write,Glob,Grep,Bash(python tools/:*),Bash(sed -n:*),Bash(grep:*),Bash(ls:*),Bash(git diff:*),Bash(git log:*)"
+
+      - name: Post the review
+        run: python tools/agent.py post-review "$PR" .agent/review.json

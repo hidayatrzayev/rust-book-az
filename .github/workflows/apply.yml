@@ -1,0 +1,108 @@
+name: Apply review decisions
+
+# Comment `/apply` on a translate/* PR (repo owner only). The translator applies the owner's remarks and
+# the reviewer remarks the owner 👍'd, skips 👎'd ones, adds the lessons to STYLE.md, and replies in each thread.
+
+on:
+  issue_comment:
+    types: [created]
+
+concurrency:
+  group: apply-${{ github.event.issue.number }}
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+  id-token: write
+
+jobs:
+  apply:
+    if: >-
+      github.event.issue.pull_request &&
+      startsWith(github.event.comment.body, '/apply') &&
+      github.event.comment.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      PR: ${{ github.event.issue.number }}
+      OWNER: ${{ github.repository_owner }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+          fetch-depth: 0
+
+      - uses: ./.github/actions/setup
+
+      - name: Acknowledge
+        run: gh api -X POST "repos/${{ github.repository }}/issues/comments/${{ github.event.comment.id }}/reactions" -f content=eyes
+
+      - name: Check out the PR, collect decisions
+        id: prep
+        run: |
+          head=$(gh pr view "$PR" --json headRefName -q .headRefName)
+          case "$head" in translate/*) ;; *) echo "::error::not a translate/* PR"; exit 1;; esac
+          gh pr checkout "$PR"
+          echo "file=${head#translate/}.md" >> "$GITHUB_OUTPUT"
+          echo "branch=$head" >> "$GITHUB_OUTPUT"
+          mkdir -p .agent
+          gh pr diff "$PR" > .agent/pr.diff
+          python tools/agent.py collect "$PR" "$OWNER" .agent/feedback.json
+          python - <<'EOF'
+          import json, os
+          fb = json.load(open(".agent/feedback.json"))
+          todo = [i for i in fb["items"] if i["decision"] in ("apply", "owner-note")] or fb["general"]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"todo={'yes' if todo else 'no'}\n")
+          EOF
+
+      - name: Apply (Claude)
+        if: steps.prep.outputs.todo == 'yes'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            PR=${{ github.event.issue.number }}
+            FILE=${{ steps.prep.outputs.file }}
+            Read .github/agents/apply.md and follow it exactly.
+          claude_args: |
+            --model claude-opus-5-5
+            --max-turns 200
+            --permission-mode acceptEdits
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,Bash(python tools/:*),Bash(mdbook build:*),Bash(sed -n:*),Bash(grep:*),Bash(ls:*),Bash(git diff:*),Bash(git status:*)"
+
+      - name: Checks
+        run: python tools/agent.py checks "${{ steps.prep.outputs.file }}"
+
+      - name: Only allowed paths changed
+        run: python tools/agent.py guard apply
+
+      - name: Commit and push
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "review: ${{ steps.prep.outputs.file }} — apply decisions from #$PR" \
+                     -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+          git push origin "HEAD:${{ steps.prep.outputs.branch }}"
+          gh workflow run ci.yml --ref "${{ steps.prep.outputs.branch }}"
+
+      - name: Reply in threads
+        if: steps.prep.outputs.todo == 'yes'
+        run: python tools/agent.py post-replies "$PR" .agent/feedback.json .agent/replies.json
+
+      - name: Nothing to apply
+        if: steps.prep.outputs.todo == 'no'
+        run: |
+          gh pr comment "$PR" --body "Tətbiq ediləcək qərar tapılmadı: 👍 verilmiş və ya sizin yazdığınız yeni qeyd yoxdur."
+
+      - name: Done
+        if: success()
+        run: gh api -X POST "repos/${{ github.repository }}/issues/comments/${{ github.event.comment.id }}/reactions" -f content=rocket
+
+      - name: Failed
+        if: failure()
+        run: |
+          gh pr comment "$PR" --body "⚠️ /apply alınmadı: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
