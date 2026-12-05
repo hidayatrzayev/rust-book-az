@@ -182,3 +182,5 @@ Bu əlavə kitabda işlənən texniki terminlərin Azərbaycanca və ingiliscə 
 | yeniləmək | update |
 | yol | path |
 | yükləmək | download |
+| zibil toplama | garbage collection |
+| zibil toplayıcı | garbage collector |
