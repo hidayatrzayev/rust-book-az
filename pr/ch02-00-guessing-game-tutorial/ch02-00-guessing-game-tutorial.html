@@ -1,0 +1,1353 @@
+<!DOCTYPE HTML>
+<html lang="az" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Programming a Guessing Game - Rust Proqramlaşdırma Dili</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-0aa260b1.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-74bdc4b5.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Rust Proqramlaşdırma Dili</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/hidayatrzayev/rust-book-az" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="ədəd-tapma-oyununu-proqramlaşdırmaq"><a class="header" href="#ədəd-tapma-oyununu-proqramlaşdırmaq">Ədəd tapma oyununu proqramlaşdırmaq</a></h1>
+<p>Gəlin birlikdə praktik bir layihə üzərində işləyərək Rust-ı öyrənməyə başlayaq!
+Bu fəsil sizi bir neçə geniş yayılmış Rust anlayışı ilə tanış edir və onlardan
+real proqramda necə istifadə olunduğunu göstərir. <code>let</code>, <code>match</code>, metodlar,
+<em>associated function</em>-lar (əlaqəli funksiyalar), xarici <em>crate</em>-lər və başqa
+mövzular haqqında öyrənəcəksiniz! Növbəti fəsillərdə bu ideyaları daha ətraflı
+araşdıracağıq. Bu fəsildə isə sadəcə əsasları məşq edəcəksiniz.</p>
+<p>Proqramlaşdırmaya yeni başlayanlar üçün klassik bir məsələni realizə edəcəyik:
+ədəd tapma oyununu. Oyun belə işləyir: proqram 1 ilə 100 arasında təsadüfi tam
+ədəd (integer) generasiya edir. Sonra oyunçudan təxminini daxil etməyi xahiş
+edir. Təxmin daxil edildikdən sonra proqram onun çox kiçik və ya çox böyük
+olduğunu bildirir. Təxmin düzgündürsə, oyun təbrik mesajı çıxarır və başa çatır.</p>
+<h2 id="yeni-layihənin-qurulması"><a class="header" href="#yeni-layihənin-qurulması">Yeni layihənin qurulması</a></h2>
+<p>Yeni layihə qurmaq üçün 1-ci fəsildə yaratdığınız <em>projects</em> direktoriyasına
+keçin və Cargo ilə yeni layihə yaradın:</p>
+<pre><code class="language-console">$ cargo new guessing_game
+$ cd guessing_game
+</code></pre>
+<p>Birinci komanda, <code>cargo new</code>, layihənin adını (<code>guessing_game</code>) birinci
+arqument kimi qəbul edir. İkinci komanda yeni layihənin direktoriyasına keçir.</p>
+<p>Generasiya olunmuş <em>Cargo.toml</em> faylına baxın:</p>
+<!-- manual-regeneration
+cd listings/ch02-guessing-game-tutorial
+rm -rf no-listing-01-cargo-new
+cargo new no-listing-01-cargo-new --name guessing_game
+cd no-listing-01-cargo-new
+cargo run > output.txt 2>&1
+cd ../../..
+-->
+<p><span class="filename">Fayl adı: Cargo.toml</span></p>
+<pre><code class="language-toml">[package]
+name = "guessing_game"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+</code></pre>
+<p>1-ci fəsildə gördüyünüz kimi, <code>cargo new</code> sizin üçün “Hello, world!” proqramı
+generasiya edir. <em>src/main.rs</em> faylına baxın:</p>
+<p><span class="filename">Fayl adı: src/main.rs</span></p>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    println!("Hello, world!");
+}</code></pre>
+<p>İndi <code>cargo run</code> komandası ilə bu “Hello, world!” proqramını bir addımda
+kompilyasiya edib işə salaq:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling guessing_game v0.1.0 (file:///projects/guessing_game)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running `target/debug/guessing_game`
+Hello, world!
+</code></pre>
+<p>Layihəni tez-tez dəyişib yoxlamaq lazım olanda <code>run</code> komandası çox işə yarayır.
+Bu oyunda da belə edəcəyik: hər addımı növbətinə keçməzdən əvvəl tez test
+edəcəyik.</p>
+<p><em>src/main.rs</em> faylını yenidən açın. Bütün kodu bu faylda yazacaqsınız.</p>
+<h2 id="təxminin-emal-edilməsi"><a class="header" href="#təxminin-emal-edilməsi">Təxminin emal edilməsi</a></h2>
+<p>Ədəd tapma oyununun birinci hissəsi istifadəçidən <em>input</em> (daxil edilən
+məlumat) istəyəcək, onu emal edəcək və onun gözlənilən formada olduğunu
+yoxlayacaq. Başlamaq üçün oyunçuya təxminini daxil etmək imkanı verəcəyik.
+Nümunə 2-1-dəki kodu <em>src/main.rs</em> faylına yazın.</p>
+<figure class="listing" id="listing-2-1">
+<span class="file-name">Fayl: src/main.rs</span>
+<pre><code class="language-rust ignore">use std::io;
+
+fn main() {
+    println!("Guess the number!");
+
+    println!("Please input your guess.");
+
+    let mut guess = String::new();
+
+    io::stdin()
+        .read_line(&amp;mut guess)
+        .expect("Failed to read line");
+
+    println!("You guessed: {guess}");
+}</code></pre>
+<figcaption><a href="#listing-2-1">Nümunə 2-1</a>: İstifadəçidən təxmin alıb onu ekrana çıxaran kod</figcaption>
+</figure>
+<p>Bu kodda çoxlu məlumat var, ona görə də gəlin onu sətir-sətir nəzərdən keçirək.
+İstifadəçidən <em>input</em> alıb nəticəni ekrana çıxarmaq üçün <code>io</code> (input/output)
+kitabxanasını əhatə dairəsinə (scope) gətirməliyik. <code>io</code> kitabxanası <code>std</code>
+adlanan standart kitabxanadan gəlir:</p>
+<pre><code class="language-rust ignore">use std::io;
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    println!("Guess the number!");
+</span><span class="boring">
+</span><span class="boring">    println!("Please input your guess.");
+</span><span class="boring">
+</span><span class="boring">    let mut guess = String::new();
+</span><span class="boring">
+</span><span class="boring">    io::stdin()
+</span><span class="boring">        .read_line(&amp;mut guess)
+</span><span class="boring">        .expect("Failed to read line");
+</span><span class="boring">
+</span><span class="boring">    println!("You guessed: {guess}");
+</span><span class="boring">}</span></code></pre>
+<p>Rust standart kitabxanada təyin olunmuş bir sıra elementləri hər proqramın
+əhatə dairəsinə avtomatik gətirir. Bu topluya <em>prelude</em> (avtomatik import
+olunanlar) deyilir. Onun bütün məzmununu <a href="../std/prelude/index.html">standart kitabxananın
+dokumentasiyasında</a> görə bilərsiniz.</p>
+<p>İstifadə etmək istədiyiniz tip (type) <em>prelude</em>-da yoxdursa, onu <code>use</code>
+bəyanatı (statement) ilə açıq şəkildə əhatə dairəsinə gətirməlisiniz.
+<code>std::io</code> kitabxanası sizə bir sıra faydalı imkanlar verir, o cümlədən
+istifadəçinin daxil etdiyi məlumatı qəbul etmək imkanı.</p>
+<p>1-ci fəsildə gördüyünüz kimi, <code>main</code> funksiyası proqramın giriş nöqtəsidir:</p>
+<pre><code class="language-rust ignore"><span class="boring">use std::io;
+</span><span class="boring">
+</span>fn main() {
+<span class="boring">    println!("Guess the number!");
+</span><span class="boring">
+</span><span class="boring">    println!("Please input your guess.");
+</span><span class="boring">
+</span><span class="boring">    let mut guess = String::new();
+</span><span class="boring">
+</span><span class="boring">    io::stdin()
+</span><span class="boring">        .read_line(&amp;mut guess)
+</span><span class="boring">        .expect("Failed to read line");
+</span><span class="boring">
+</span><span class="boring">    println!("You guessed: {guess}");
+</span><span class="boring">}</span></code></pre>
+<p><code>fn</code> sintaksisi yeni funksiya elan edir; <code>()</code> mötərizələri parametrlərin
+olmadığını göstərir; <code>{</code> fiqurlu mötərizəsi isə funksiyanın gövdəsini
+(function body) başladır.</p>
+<p>Yenə 1-ci fəsildən bildiyiniz kimi, <code>println!</code> ekrana sətir (string) çıxaran
+makrodur:</p>
+<pre><code class="language-rust ignore"><span class="boring">use std::io;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span>    println!("Guess the number!");
+
+    println!("Please input your guess.");
+<span class="boring">
+</span><span class="boring">    let mut guess = String::new();
+</span><span class="boring">
+</span><span class="boring">    io::stdin()
+</span><span class="boring">        .read_line(&amp;mut guess)
+</span><span class="boring">        .expect("Failed to read line");
+</span><span class="boring">
+</span><span class="boring">    println!("You guessed: {guess}");
+</span><span class="boring">}</span></code></pre>
+<p>Bu kod oyunun nə olduğunu bildirən və istifadəçidən məlumat daxil etməsini
+xahiş edən mesaj çıxarır.</p>
+<h3 id="dəyərləri-dəyişənlərdə-saxlamaq"><a class="header" href="#dəyərləri-dəyişənlərdə-saxlamaq">Dəyərləri dəyişənlərdə saxlamaq</a></h3>
+<p>Sonra istifadəçinin daxil etdiyi məlumatı saxlamaq üçün <em>dəyişən</em> (variable)
+yaradacağıq:</p>
+<pre><code class="language-rust ignore"><span class="boring">use std::io;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    println!("Guess the number!");
+</span><span class="boring">
+</span><span class="boring">    println!("Please input your guess.");
+</span><span class="boring">
+</span>    let mut guess = String::new();
+<span class="boring">
+</span><span class="boring">    io::stdin()
+</span><span class="boring">        .read_line(&amp;mut guess)
+</span><span class="boring">        .expect("Failed to read line");
+</span><span class="boring">
+</span><span class="boring">    println!("You guessed: {guess}");
+</span><span class="boring">}</span></code></pre>
+<p>İndi proqram maraqlı olmağa başlayır! Bu kiçik sətirdə çox şey baş verir.
+Dəyişəni yaratmaq üçün <code>let</code> bəyanatından istifadə edirik. Başqa bir nümunə:</p>
+<pre><code class="language-rust ignore">let apples = 5;</code></pre>
+<p>Bu sətir <code>apples</code> adlı yeni dəyişən yaradır və onu <code>5</code> dəyərinə (value)
+bağlayır. Rust-da dəyişənlər başqa göstəriş verilmədikdə <em>immutable</em> (dəyişə
+bilməyən) olur: dəyişənə dəyər verdikdən sonra həmin dəyər dəyişməyəcək. Bu
+anlayışı 3-cü fəsildəki <a href="ch03-01-variables-and-mutability.html#variables-and-mutability">“Dəyişənlər və mutability”</a><!-- ignore -->
+bölməsində ətraflı müzakirə edəcəyik. Dəyişəni <em>mutable</em> (dəyişə bilən) etmək
+üçün onun adından əvvəl <code>mut</code> yazırıq:</p>
+<pre><code class="language-rust ignore">let apples = 5; // immutable
+let mut bananas = 5; // mutable</code></pre>
+<section class="note" aria-role="note">
+<p>Qeyd: <code>//</code> sintaksisi sətrin sonunadək davam edən şərhi (comment) başladır.
+Rust şərhlərin içindəki hər şeyi nəzərə almır. Şərhləri
+<a href="ch03-04-comments.html">3-cü fəsildə</a><!-- ignore --> daha ətraflı müzakirə edəcəyik.</p>
+</section>
+<p>Ədəd tapma oyununa qayıdaq. Artıq bilirsiniz ki, <code>let mut guess</code> <code>guess</code> adlı
+<em>mutable</em> dəyişən yaradır. Bərabərlik işarəsi (<code>=</code>) Rust-a dəyişənə indi
+nəyisə bağlamaq istədiyimizi bildirir. Bərabərlik işarəsinin sağında <code>guess</code>-in
+bağlandığı dəyər durur: bu, <code>String::new</code> funksiyasının çağırılmasının
+nəticəsidir. <code>String::new</code> funksiyası <code>String</code>-in yeni instansiyasını
+(instance) qaytarır. <a href="../std/string/struct.String.html"><code>String</code></a><!-- ignore --> standart kitabxananın
+təqdim etdiyi sətir tipidir: o, böyüyə bilən, UTF-8 ilə kodlaşdırılmış mətn
+parçasıdır.</p>
+<p><code>::new</code> sətrindəki <code>::</code> sintaksisi <code>new</code>-un <code>String</code> tipinə aid <em>associated
+function</em> olduğunu göstərir. <em>Associated function</em> tipə, bu halda <code>String</code>-ə
+realizə olunmuş funksiyadır. Bu <code>new</code> funksiyası yeni, boş sətir yaradır.
+<code>new</code> funksiyasına bir çox tipdə rast gələcəksiniz, çünki bu, hansısa yeni
+dəyər yaradan funksiyalar üçün geniş yayılmış addır.</p>
+<p>Ümumilikdə, <code>let mut guess = String::new();</code> sətri hazırda <code>String</code>-in yeni,
+boş instansiyasına bağlanmış <em>mutable</em> dəyişən yaradıb. Uf!</p>
+<h3 id="istifadəçidən-input-almaq"><a class="header" href="#istifadəçidən-input-almaq">İstifadəçidən input almaq</a></h3>
+<p>Xatırlayın ki, proqramın birinci sətrində <code>use std::io;</code> ilə standart
+kitabxananın input/output imkanlarını proqrama qoşmuşduq. İndi <code>io</code> modulundan
+<code>stdin</code> funksiyasını çağıracağıq. Bu funksiya istifadəçinin daxil etdiyi
+məlumatla işləməyə imkan verəcək:</p>
+<pre><code class="language-rust ignore"><span class="boring">use std::io;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    println!("Guess the number!");
+</span><span class="boring">
+</span><span class="boring">    println!("Please input your guess.");
+</span><span class="boring">
+</span><span class="boring">    let mut guess = String::new();
+</span><span class="boring">
+</span>    io::stdin()
+        .read_line(&amp;mut guess)
+<span class="boring">        .expect("Failed to read line");
+</span><span class="boring">
+</span><span class="boring">    println!("You guessed: {guess}");
+</span><span class="boring">}</span></code></pre>
+<p>Proqramın əvvəlində <code>io</code> modulunu <code>use std::io;</code> ilə import etməsəydik, bu
+funksiyadan yenə də istifadə edə bilərdik: sadəcə çağırışı <code>std::io::stdin</code>
+kimi yazmalı olardıq. <code>stdin</code> funksiyası
+<a href="../std/io/struct.Stdin.html"><code>std::io::Stdin</code></a><!-- ignore --> tipinin instansiyasını qaytarır. Bu
+tip terminalınızın standart <em>input</em>-u üçün <em>handle</em> (tutacaq) rolunu oynayır.</p>
+<p>Sonra <code>.read_line(&amp;mut guess)</code> sətri istifadəçidən məlumat almaq üçün standart
+<em>input</em> <em>handle</em> üzərində <a href="../std/io/struct.Stdin.html#method.read_line"><code>read_line</code></a><!--
+ignore --> metodunu
+çağırır. Həmçinin <code>read_line</code>-a <code>&amp;mut guess</code> arqumentini ötürürük ki, metod
+istifadəçinin daxil etdiyi məlumatı hansı sətirdə saxlayacağını bilsin.
+<code>read_line</code>-ın bütün işi istifadəçinin standart <em>input</em>-a yazdığı hər şeyi
+götürüb sətrə əlavə etməkdir (sətrin məzmununu silmədən). Ona görə də həmin
+sətri arqument kimi ötürürük. Metod sətrin məzmununu dəyişə bilsin deyə, sətir
+arqumenti <em>mutable</em> olmalıdır.</p>
+<p><code>&amp;</code> bu arqumentin <em>istinad</em> (reference) olduğunu göstərir. İstinadlar
+kodunuzun bir neçə hissəsinə eyni dataya müraciət etmək imkanı verir və bunun
+üçün həmin datanı yaddaşda dəfələrlə təkrarlamaq lazım olmur. İstinadlar
+mürəkkəb xüsusiyyətdir və Rust-ın əsas üstünlüklərindən biri istinadlardan
+istifadənin nə qədər təhlükəsiz və asan olmasıdır. Bu proqramı bitirmək üçün
+bu detalların çoxunu bilməyinizə ehtiyac yoxdur. Hələlik bunu bilmək kifayətdir:
+dəyişənlər kimi, istinadlar da başqa göstəriş verilmədikdə <em>immutable</em> olur. Ona
+görə də istinadı <em>mutable</em> etmək üçün <code>&amp;guess</code> deyil, <code>&amp;mut guess</code> yazmalısınız.
+(4-cü fəsildə istinadlar daha ətraflı izah olunacaq.)</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="handling-potential-failure-with-the-result-type"></a></p>
+<h3 id="result-ilə-mümkün-xətaların-emalı"><a class="header" href="#result-ilə-mümkün-xətaların-emalı"><code>Result</code> ilə mümkün xətaların emalı</a></h3>
+<p>Hələ də bu kod sətri üzərində işləyirik. İndi mətnin üçüncü sətrindən
+danışırıq, amma diqqət edin ki, o, hələ də tək bir məntiqi kod sətrinin
+hissəsidir. Növbəti hissə bu metoddur:</p>
+<pre><code class="language-rust ignore"><span class="boring">use std::io;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    println!("Guess the number!");
+</span><span class="boring">
+</span><span class="boring">    println!("Please input your guess.");
+</span><span class="boring">
+</span><span class="boring">    let mut guess = String::new();
+</span><span class="boring">
+</span><span class="boring">    io::stdin()
+</span><span class="boring">        .read_line(&amp;mut guess)
+</span>        .expect("Failed to read line");
+<span class="boring">
+</span><span class="boring">    println!("You guessed: {guess}");
+</span><span class="boring">}</span></code></pre>
+<p>Bu kodu belə də yaza bilərdik:</p>
+<pre><code class="language-rust ignore">io::stdin().read_line(&amp;mut guess).expect("Failed to read line");</code></pre>
+<p>Lakin uzun sətri oxumaq çətindir, ona görə də onu bölmək daha yaxşıdır.
+<code>.method_name()</code> sintaksisi ilə metod çağırarkən uzun sətirləri bölmək üçün
+yeni sətrə keçmək və əlavə boşluqlar qoymaq çox vaxt ağıllı seçimdir. İndi bu
+sətrin nə etdiyini müzakirə edək.</p>
+<p>Əvvəl qeyd etdiyimiz kimi, <code>read_line</code> istifadəçinin daxil etdiyi hər şeyi ona
+ötürdüyümüz sətrə yazır, amma eyni zamanda <code>Result</code> dəyəri qaytarır.
+<a href="../std/result/enum.Result.html"><code>Result</code></a><!--
+ignore --> bir <a href="ch06-00-enums.html"><em>enum</em>-dur</a><!-- ignore -->.
+<em>Enum</em> bir neçə mümkün vəziyyətdən birində ola bilən tipdir. Hər mümkün
+vəziyyətə <em>variant</em> deyirik.</p>
+<p><a href="ch06-00-enums.html">6-cı fəsildə</a><!-- ignore --> <em>enum</em>-lardan daha ətraflı danışacağıq.
+Bu <code>Result</code> tiplərinin məqsədi xətanın emalı üçün lazım olan məlumatı
+saxlamaqdır.</p>
+<p><code>Result</code>-ın variantları <code>Ok</code> və <code>Err</code>-dir. <code>Ok</code> variantı əməliyyatın uğurlu
+olduğunu bildirir və uğurla generasiya olunmuş dəyəri saxlayır. <code>Err</code> variantı
+əməliyyatın uğursuz olduğunu bildirir və əməliyyatın necə və ya nə üçün uğursuz
+olduğu barədə məlumat saxlayır.</p>
+<p>İstənilən tipin dəyərləri kimi, <code>Result</code> tipinin dəyərlərinin də onlar üçün
+təyin olunmuş metodları var. <code>Result</code> instansiyasının çağıra biləcəyiniz
+<a href="../std/result/enum.Result.html#method.expect"><code>expect</code> metodu</a><!-- ignore --> var. <code>Result</code>-ın bu instansiyası
+<code>Err</code> dəyəridirsə, <code>expect</code> proqramın çökməsinə səbəb olacaq və <code>expect</code>-ə
+arqument kimi ötürdüyünüz mesajı göstərəcək. <code>read_line</code> metodu <code>Err</code>
+qaytarırsa, bu, çox güman ki, əməliyyat sisteminin özündən gələn xətanın
+nəticəsidir. <code>Result</code>-ın bu instansiyası <code>Ok</code> dəyəridirsə, <code>expect</code> <code>Ok</code>-un
+saxladığı qaytarılan dəyəri (return value) götürüb sizə yalnız həmin dəyəri
+qaytaracaq ki, ondan istifadə edə biləsiniz. Bu halda həmin dəyər istifadəçinin
+daxil etdiyi məlumatın bayt sayıdır.</p>
+<p><code>expect</code>-i çağırmasanız, proqram kompilyasiya olunacaq, amma xəbərdarlıq
+alacaqsınız:</p>
+<pre><code class="language-console">$ cargo build
+   Compiling guessing_game v0.1.0 (file:///projects/guessing_game)
+warning: unused `Result` that must be used
+  --&gt; src/main.rs:10:5
+   |
+10 |     io::stdin().read_line(&amp;mut guess);
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: this `Result` may be an `Err` variant, which should be handled
+   = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+   |
+10 |     let _ = io::stdin().read_line(&amp;mut guess);
+   |     +++++++
+
+warning: `guessing_game` (bin "guessing_game") generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.59s
+</code></pre>
+<p>Rust xəbərdarlıq edir ki, <code>read_line</code>-ın qaytardığı <code>Result</code> dəyərindən
+istifadə etməmisiniz, yəni proqram mümkün xətanı emal etməyib.</p>
+<p>Xəbərdarlığı aradan qaldırmağın düzgün yolu xətanı emal edən kod yazmaqdır.
+Amma bizim halda problem yarananda sadəcə proqramı çökdürmək istəyirik, ona görə
+də <code>expect</code>-dən istifadə edə bilərik. Bərpa olunan xətalarla (recoverable errors) işləməyi
+<a href="ch09-02-recoverable-errors-with-result.html">9-cu fəsildə</a><!-- ignore --> öyrənəcəksiniz.</p>
+<h3 id="println-placeholder-ləri-ilə-dəyərləri-ekrana-çıxarmaq"><a class="header" href="#println-placeholder-ləri-ilə-dəyərləri-ekrana-çıxarmaq"><code>println!</code> placeholder-ləri ilə dəyərləri ekrana çıxarmaq</a></h3>
+<p>Bağlayan fiqurlu mötərizədən başqa, indiyədək yazdığımız kodda müzakirə
+ediləcək yalnız bir sətir qalıb:</p>
+<pre><code class="language-rust ignore"><span class="boring">use std::io;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    println!("Guess the number!");
+</span><span class="boring">
+</span><span class="boring">    println!("Please input your guess.");
+</span><span class="boring">
+</span><span class="boring">    let mut guess = String::new();
+</span><span class="boring">
+</span><span class="boring">    io::stdin()
+</span><span class="boring">        .read_line(&amp;mut guess)
+</span><span class="boring">        .expect("Failed to read line");
+</span><span class="boring">
+</span>    println!("You guessed: {guess}");
+<span class="boring">}</span></code></pre>
+<p>Bu sətir indi istifadəçinin daxil etdiyi məlumatı saxlayan sətri ekrana
+çıxarır. <code>{}</code> fiqurlu mötərizələri <em>placeholder</em>-dir (yer tutucu): <code>{}</code>-i
+dəyəri yerində saxlayan kiçik xərçəng qısqacları kimi təsəvvür edin. Dəyişənin
+dəyərini ekrana çıxararkən dəyişənin adını fiqurlu mötərizələrin içinə yaza
+bilərsiniz. İfadənin hesablanmasının nəticəsini çıxarmaq üçün isə format
+sətrinə boş fiqurlu mötərizələr qoyun. Format sətrindən sonra vergüllə
+ayrılmış ifadələr yazın: onlar eyni ardıcıllıqla boş <em>placeholder</em>-lərin
+yerinə çıxarılacaq. Bir <code>println!</code> çağırışında dəyişəni və ifadənin nəticəsini
+çıxarmaq belə görünür:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let x = 5;
+let y = 10;
+
+println!("x = {x} and y + 2 = {}", y + 2);
+<span class="boring">}</span></code></pre>
+<p>Bu kod <code>x = 5 and y + 2 = 12</code> çıxaracaq.</p>
+<h3 id="birinci-hissəni-test-etmək"><a class="header" href="#birinci-hissəni-test-etmək">Birinci hissəni test etmək</a></h3>
+<p>Ədəd tapma oyununun birinci hissəsini test edək. Onu <code>cargo run</code> ilə işə
+salın:</p>
+<!-- manual-regeneration
+cd listings/ch02-guessing-game-tutorial/listing-02-01/
+cargo clean
+cargo run
+input 6 -->
+<pre><code class="language-console">$ cargo run
+   Compiling guessing_game v0.1.0 (file:///projects/guessing_game)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.44s
+     Running `target/debug/guessing_game`
+Guess the number!
+Please input your guess.
+6
+You guessed: 6
+</code></pre>
+<p>Bu mərhələdə oyunun birinci hissəsi hazırdır: klaviaturadan <em>input</em> alırıq və
+sonra onu ekrana çıxarırıq.</p>
+<h2 id="gizli-ədəd-generasiya-etmək"><a class="header" href="#gizli-ədəd-generasiya-etmək">Gizli ədəd generasiya etmək</a></h2>
+<p>Sonra istifadəçinin tapmağa çalışacağı gizli ədədi generasiya etməliyik.
+Oyunu bir neçə dəfə oynamaq maraqlı olsun deyə, gizli ədəd hər dəfə fərqli
+olmalıdır. Oyun çox çətin olmasın deyə, 1 ilə 100 arasında təsadüfi ədəddən
+istifadə edəcəyik. Rust-ın standart kitabxanasında hələ təsadüfi ədəd
+generasiya etmək imkanı yoxdur. Lakin Rust komandası bu imkanı verən
+<a href="https://crates.io/crates/rand"><code>rand</code> <em>crate</em>-ini</a> təqdim edir.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="using-a-crate-to-get-more-functionality"></a></p>
+<h3 id="crate-ilə-yeni-imkanlar-əlavə-etmək"><a class="header" href="#crate-ilə-yeni-imkanlar-əlavə-etmək">Crate ilə yeni imkanlar əlavə etmək</a></h3>
+<p>Xatırladaq ki, <em>crate</em> Rust mənbə kodu fayllarından ibarət kolleksiyadır.
+İndiyədək <em>build</em> etdiyimiz layihə binar <em>crate</em>-dir, yəni icra olunan fayldır.
+<code>rand</code> <em>crate</em>-i isə kitabxana <em>crate</em>-idir: onun tərkibində başqa proqramlarda
+istifadə üçün nəzərdə tutulmuş kod var və onu ayrıca icra etmək mümkün deyil.</p>
+<p>Cargo-nun ən güclü tərəfi xarici <em>crate</em>-lərlə işi təşkil etməsidir. <code>rand</code>-dan
+istifadə edən kod yazmazdan əvvəl <em>Cargo.toml</em> faylını dəyişib <code>rand</code>
+<em>crate</em>-ini asılılıq (dependency) kimi əlavə etməliyik. Həmin faylı indi açın və
+Cargo-nun sizin üçün yaratdığı <code>[dependencies]</code> bölmə başlığının altına, faylın
+sonuna aşağıdakı sətri əlavə edin. <code>rand</code>-ı dəqiq burada göstərdiyimiz kimi, bu
+versiya nömrəsi ilə yazın; əks halda bu təlimatdakı kod nümunələri işləməyə
+bilər:</p>
+<!-- When updating the version of `rand` used, also update the version of
+`rand` used in these files so they all match:
+
+* ch01-01-installation.md
+* ch07-04-bringing-paths-into-scope-with-the-use-keyword.md
+* ch14-03-cargo-workspaces.md
+-->
+<p><span class="filename">Fayl adı: Cargo.toml</span></p>
+<pre><code class="language-toml">[dependencies]
+rand = "0.10.1"
+</code></pre>
+<p><em>Cargo.toml</em> faylında başlıqdan sonra gələn hər şey həmin bölməyə aiddir və
+bölmə başqa bölmə başlayana qədər davam edir. <code>[dependencies]</code> bölməsində
+Cargo-ya layihənizin hansı xarici <em>crate</em>-lərdən asılı olduğunu və həmin
+<em>crate</em>-lərin hansı versiyalarının lazım olduğunu bildirirsiniz. Bu halda
+<code>rand</code> <em>crate</em>-ini <code>0.10.1</code> semantik versiyası ilə göstəririk. Cargo
+<a href="http://semver.org">Semantik Versiyalaşdırma (Semantic Versioning)</a><!-- ignore -->
+standartını başa düşür. Bəzən <em>SemVer</em> adlanan bu standart versiya
+nömrələrinin necə yazılacağını müəyyən edir. <code>0.10.1</code> yazılışı əslində
+<code>^0.10.1</code>-in qısa formasıdır və ən azı 0.10.1, lakin 0.11.0-dan aşağı olan
+istənilən versiya deməkdir.</p>
+<p>Cargo hesab edir ki, bu versiyaların açıq (public) API-si 0.10.1 versiyası
+ilə uyğundur. Bu yazılış sayəsində bu fəsildəki kodla
+hələ də kompilyasiya olunan ən son düzəliş (patch) versiyasını alacaqsınız.
+0.11.0 və daha yeni versiyaların API-sinin aşağıdakı nümunələrdəki ilə eyni
+olacağına zəmanət yoxdur.</p>
+<p>İndi kodda heç nə dəyişmədən layihəni Nümunə 2-2-də göstərildiyi kimi <em>build</em>
+edək.</p>
+<!-- manual-regeneration
+cd listings/ch02-guessing-game-tutorial/listing-02-02/
+rm Cargo.lock
+cargo clean
+cargo build -->
+<figure class="listing" id="listing-2-2">
+<pre><code class="language-console">$ cargo build
+    Updating crates.io index
+     Locking 8 packages to latest Rust 1.96.0 compatible versions
+  Downloaded rand_core v0.10.1
+  Downloaded chacha20 v0.10.1
+  Downloaded rand v0.10.1
+  Downloaded 3 crates (162.9KiB) in 0.59s
+   Compiling libc v0.2.186
+   Compiling rand_core v0.10.1
+   Compiling getrandom v0.4.3
+   Compiling cfg-if v1.0.4
+   Compiling chacha20 v0.10.1
+   Compiling rand v0.10.1
+   Compiling guessing_game v0.1.0 (file:///projects/guessing_game)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.03s
+</code></pre>
+<figcaption><a href="#listing-2-2">Nümunə 2-2</a>: <code>rand</code> <em>crate</em>-ini asılılıq kimi əlavə etdikdən sonra <code>cargo build</code>-in ekrana çıxardığı mətn</figcaption>
+</figure>
+<p>Fərqli versiya nömrələri (amma SemVer sayəsində onların hamısı kodla uyğun
+olacaq!) və fərqli sətirlər (əməliyyat sistemindən asılı olaraq) görə
+bilərsiniz; sətirlərin ardıcıllığı da fərqli ola bilər.</p>
+<p>Xarici asılılıq əlavə etdikdə Cargo həmin asılılığın ehtiyac duyduğu hər şeyin
+ən son versiyalarını <em>reyestrdən</em> (registry) götürür. Reyestr
+<a href="https://crates.io/">Crates.io</a> saytındakı datanın surətidir. Rust ekosistemindəki
+insanlar öz açıq mənbəli Rust layihələrini başqalarının istifadəsi üçün
+Crates.io-da yerləşdirirlər.</p>
+<p>Reyestri yenilədikdən sonra Cargo <code>[dependencies]</code> bölməsini yoxlayır və orada
+sadalanan, hələ yüklənməmiş bütün <em>crate</em>-ləri yükləyir. Bu halda asılılıq kimi
+yalnız <code>rand</code>-ı göstərsək də, Cargo <code>rand</code>-ın işləməsi üçün lazım olan başqa
+<em>crate</em>-ləri də yüklədi. <em>Crate</em>-ləri yüklədikdən sonra Rust onları kompilyasiya
+edir, sonra isə asılılıqlar artıq hazır olduğu üçün layihənin özünü
+kompilyasiya edir.</p>
+<p>Heç nə dəyişmədən dərhal <code>cargo build</code>-i yenidən işə salsanız, <code>Finished</code>
+sətrindən başqa ekranda heç nə görməyəcəksiniz. Cargo bilir ki, asılılıqları
+artıq yükləyib kompilyasiya edib, siz də <em>Cargo.toml</em> faylında onlarla bağlı heç
+nə dəyişməmisiniz. Cargo həmçinin bilir ki, kodunuzda da heç nə dəyişməmisiniz,
+ona görə də onu da yenidən kompilyasiya etmir. Görəcək işi olmadığı üçün sadəcə
+işini bitirir.</p>
+<p><em>src/main.rs</em> faylını açıb kiçik bir dəyişiklik etsəniz, sonra onu yadda
+saxlayıb yenidən <em>build</em> etsəniz, ekranda yalnız iki sətir görəcəksiniz:</p>
+<!-- manual-regeneration
+cd listings/ch02-guessing-game-tutorial/listing-02-02/
+touch src/main.rs
+cargo build -->
+<pre><code class="language-console">$ cargo build
+   Compiling guessing_game v0.1.0 (file:///projects/guessing_game)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.13s
+</code></pre>
+<p>Bu sətirlər göstərir ki, Cargo <em>build</em>-i yalnız <em>src/main.rs</em> faylındakı kiçik
+dəyişikliyinizə görə yeniləyir. Asılılıqlarınız dəyişməyib, ona görə də Cargo
+onlar üçün artıq yüklədiyi və kompilyasiya etdiyi nəticələrdən yenidən istifadə
+edə biləcəyini bilir.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="ensuring-reproducible-builds-with-the-cargo-lock-file"></a></p>
+<h4 id="təkrarlana-bilən-build-ləri-təmin-etmək"><a class="header" href="#təkrarlana-bilən-build-ləri-təmin-etmək">Təkrarlana bilən build-ləri təmin etmək</a></h4>
+<p>Cargo-da elə bir mexanizm var ki, siz və ya başqası kodunuzu hər dəfə <em>build</em>
+edəndə eyni nəticəni alırsınız: siz başqa cür göstəriş verənə qədər Cargo
+yalnız göstərdiyiniz asılılıq versiyalarından istifadə edəcək. Məsələn, tutaq
+ki, gələn həftə <code>rand</code> <em>crate</em>-inin 0.10.2 versiyası çıxır. Bu versiyada vacib
+bir baq düzəldilib, amma o, həm də kodunuzu sındıran yeni bir problem gətirir.
+Belə hallar üçün Rust <code>cargo build</code>-i ilk dəfə işə saldığınız zaman
+<em>Cargo.lock</em> faylını yaradır. Ona görə də bu fayl artıq <em>guessing_game</em>
+direktoriyasında var.</p>
+<p>Layihəni ilk dəfə <em>build</em> edəndə Cargo şərtlərə uyğun gələn bütün asılılıq
+versiyalarını müəyyən edir və onları <em>Cargo.lock</em> faylına yazır. Gələcəkdə
+layihəni <em>build</em> edəndə Cargo <em>Cargo.lock</em> faylının mövcud olduğunu görəcək və
+versiyaları yenidən müəyyən etmək əvəzinə orada göstərilən versiyalardan
+istifadə edəcək. Beləliklə, təkrarlana bilən <em>build</em> avtomatik əldə olunur.
+Başqa sözlə, <em>Cargo.lock</em> faylı sayəsində layihəniz siz özünüz açıq şəkildə
+yeniləyənə qədər 0.10.1 versiyasında qalacaq. <em>Cargo.lock</em> faylı təkrarlana
+bilən <em>build</em>-lər üçün vacib olduğu üçün çox vaxt layihənizdəki qalan kodla
+birlikdə versiya nəzarəti sisteminə əlavə olunur.</p>
+<h4 id="crate-i-yeni-versiyaya-yeniləmək"><a class="header" href="#crate-i-yeni-versiyaya-yeniləmək">Crate-i yeni versiyaya yeniləmək</a></h4>
+<p><em>Crate</em>-i <em>həqiqətən</em> yeniləmək istədikdə Cargo-nun <code>update</code> komandasından
+istifadə edə bilərsiniz. Bu komanda <em>Cargo.lock</em> faylını nəzərə almır və
+<em>Cargo.toml</em> faylındakı tələblərinizə uyğun gələn ən son versiyaları müəyyən
+edir. Sonra Cargo həmin versiyaları <em>Cargo.lock</em> faylına yazır. <code>update</code>
+olmadan isə Cargo yalnız 0.10.1-dən böyük və 0.11.0-dan kiçik versiyaları
+axtarır. <code>rand</code> <em>crate</em>-inin iki yeni versiyası, 0.10.2 və 0.999.0 çıxsaydı,
+<code>cargo update</code> işə saldıqda bunu görərdiniz:</p>
+<!-- manual-regeneration
+cd listings/ch02-guessing-game-tutorial/listing-02-02/
+cargo update
+assuming there is a new version of rand; otherwise use another update
+as a guide to creating the hypothetical output shown here -->
+<pre><code class="language-console">$ cargo update
+    Updating crates.io index
+     Locking 1 package to latest Rust 1.96.0 compatible version
+    Updating rand v0.10.1 -&gt; v0.10.2 (available: v0.999.0)
+</code></pre>
+<p>Cargo 0.999.0 versiyasını nəzərə almır. Bu zaman <em>Cargo.lock</em> faylınızda da
+dəyişiklik görərdiniz: indi istifadə etdiyiniz <code>rand</code> <em>crate</em>-inin versiyası
+0.10.2-dir. <code>rand</code>-ın 0.999.0 versiyasından və ya 0.999.<em>x</em> seriyasındakı
+istənilən versiyadan istifadə etmək üçün <em>Cargo.toml</em> faylını belə dəyişməli
+olardınız (amma bu dəyişikliyi həqiqətən etməyin, çünki növbəti nümunələr
+<code>rand</code> 0.10 istifadə etdiyinizi güman edir):</p>
+<pre><code class="language-toml">[dependencies]
+rand = "0.999.0"
+</code></pre>
+<p>Növbəti dəfə <code>cargo build</code> işə saldıqda Cargo mövcud <em>crate</em>-lərin reyestrini
+yeniləyəcək və <code>rand</code> tələblərinizi göstərdiyiniz yeni versiyaya uyğun olaraq
+yenidən qiymətləndirəcək.</p>
+<p><a href="https://doc.rust-lang.org/cargo/">Cargo</a><!-- ignore --> və <a href="https://doc.rust-lang.org/cargo/reference/publishing.html">onun ekosistemi</a><!-- ignore -->
+haqqında deyiləsi daha çox şey var; onları 14-cü fəsildə müzakirə edəcəyik.
+Hələlik bilməyiniz lazım olan bu qədərdir. Cargo kitabxanalardan təkrar
+istifadəni çox asanlaşdırdığı üçün Rust proqramçıları bir neçə paketdən yığılan
+kiçik layihələr yaza bilirlər.</p>
+<h3 id="təsadüfi-ədəd-generasiya-etmək"><a class="header" href="#təsadüfi-ədəd-generasiya-etmək">Təsadüfi ədəd generasiya etmək</a></h3>
+<p>Gəlin tapılacaq ədədi generasiya etmək üçün <code>rand</code>-dan istifadə etməyə
+başlayaq. Növbəti addım Nümunə 2-3-də göstərildiyi kimi <em>src/main.rs</em> faylını
+yeniləməkdir.</p>
+<figure class="listing" id="listing-2-3">
+<span class="file-name">Fayl: src/main.rs</span>
+<pre><code class="language-rust ignore">use std::io;
+
+use rand::prelude::*;
+
+fn main() {
+    println!("Guess the number!");
+
+    let secret_number = rand::rng().random_range(1..=100);
+
+    println!("The secret number is: {secret_number}");
+
+    println!("Please input your guess.");
+
+    let mut guess = String::new();
+
+    io::stdin()
+        .read_line(&amp;mut guess)
+        .expect("Failed to read line");
+
+    println!("You guessed: {guess}");
+}</code></pre>
+<figcaption><a href="#listing-2-3">Nümunə 2-3</a>: Təsadüfi ədəd generasiya etmək üçün kod əlavə edirik</figcaption>
+</figure>
+<p>Əvvəlcə <code>use rand::prelude::*;</code> sətrini əlavə edirik. <code>prelude</code> modulunda
+<code>rand</code> <em>crate</em>-inin ən çox istifadə olunan hissələri var, <code>use</code> isə bu
+elementləri proqramımızın əhatə dairəsində əlçatan edir.</p>
+<p>Sonra ortaya iki sətir əlavə edirik. Birinci sətirdə <code>rand::rng</code> funksiyasını
+çağırırıq. Bu funksiya istifadə edəcəyimiz konkret təsadüfi ədəd generatorunu
+qaytarır. Bu generator cari icra axınına (thread) lokaldır və onun başlanğıc
+dəyərini (seed) əməliyyat sistemi verir. Sonra təsadüfi ədəd generatorunda
+<code>random_range</code> metodunu çağırırıq. Bu metod <code>RngExt</code> <em>trait</em>-ində təyin olunub.
+<code>RngExt</code> <code>rand::prelude</code> modulunun bir hissəsidir və biz onu <code>use rand::prelude::*;</code> bəyanatı ilə əhatə dairəsinə gətirmişik. <code>random_range</code>
+metodu arqument kimi diapazon ifadəsi qəbul edir və həmin diapazonda təsadüfi
+ədəd generasiya edir. Burada istifadə etdiyimiz diapazon ifadəsi <code>start..=end</code>
+formasındadır və aşağı və yuxarı sərhədləri də əhatə edir. Ona görə də 1 ilə
+100 arasında ədəd istəmək üçün <code>1..=100</code> yazmalıyıq.</p>
+<section class="note" aria-role="note">
+<p>Qeyd: Bir <em>crate</em>-dən hansı elementləri əhatə dairəsinə gətirməli, hansı
+metod və funksiyaları çağırmalı olduğunuzu öz-özünə bilməyəcəksiniz. Ona görə
+də hər <em>crate</em>-in istifadə təlimatı olan dokumentasiyası var. Cargo-nun başqa
+bir gözəl xüsusiyyəti də budur: <code>cargo doc --open</code> komandası bütün
+asılılıqlarınızın dokumentasiyasını lokal olaraq <em>build</em> edib brauzerinizdə
+açır. Məsələn, <code>rand</code> <em>crate</em>-inin digər imkanları ilə maraqlanırsınızsa,
+<code>cargo doc --open</code> işə salın və soldakı yan paneldə <code>rand</code> üzərinə klikləyin.</p>
+</section>
+<p>İkinci yeni sətir gizli ədədi ekrana çıxarır. Proqram üzərində işləyərkən onu
+test etmək üçün bu faydalıdır, amma son versiyadan bu sətri siləcəyik. Proqram
+işə düşən kimi cavabı ekrana çıxarırsa, bu, elə də oyun sayılmaz!</p>
+<p>Proqramı bir neçə dəfə işə salın:</p>
+<!-- manual-regeneration
+cd listings/ch02-guessing-game-tutorial/listing-02-03/
+cargo run
+4
+cargo run
+5
+-->
+<pre><code class="language-console">$ cargo run
+   Compiling guessing_game v0.1.0 (file:///projects/guessing_game)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running `target/debug/guessing_game`
+Guess the number!
+The secret number is: 7
+Please input your guess.
+4
+You guessed: 4
+
+$ cargo run
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running `target/debug/guessing_game`
+Guess the number!
+The secret number is: 83
+Please input your guess.
+5
+You guessed: 5
+</code></pre>
+<p>Hər dəfə fərqli təsadüfi ədəd almalısınız və onların hamısı 1 ilə 100 arasında
+olmalıdır. Xəbərdarlıqlar görsəniz, onlara məhəl qoymaya bilərsiniz. Xəta
+alsanız, <em>Cargo.toml</em> faylınızda <code>rand = "0.10.1"</code> olduğunu yoxlayın, çünki
+<code>rand</code>-ın gələcək versiyalarının API-si fərqli ola bilər; <code>0.10</code> seriyasındakı
+istənilən versiya isə bu fəsildəki kodla işləməlidir.</p>
+<h2 id="təxmini-gizli-ədədlə-müqayisə-etmək"><a class="header" href="#təxmini-gizli-ədədlə-müqayisə-etmək">Təxmini gizli ədədlə müqayisə etmək</a></h2>
+<p>İstifadəçinin daxil etdiyi məlumatı və təsadüfi ədədi əldə etdikdən sonra artıq
+onları müqayisə edə bilərik. Bu addım Nümunə 2-4-də göstərilib. Diqqət edin ki,
+bu kod hələ kompilyasiya olunmayacaq; səbəbini aşağıda izah edəcəyik.</p>
+<figure class="listing" id="listing-2-4">
+<span class="file-name">Fayl: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile">use std::cmp::Ordering;
+use std::io;
+
+use rand::prelude::*;
+
+fn main() {
+    // --ixtisar--
+<span class="boring">    println!("Guess the number!");
+</span><span class="boring">
+</span><span class="boring">    let secret_number = rand::rng().random_range(1..=100);
+</span><span class="boring">
+</span><span class="boring">    println!("The secret number is: {secret_number}");
+</span><span class="boring">
+</span><span class="boring">    println!("Please input your guess.");
+</span><span class="boring">
+</span><span class="boring">    let mut guess = String::new();
+</span><span class="boring">
+</span><span class="boring">    io::stdin()
+</span><span class="boring">        .read_line(&amp;mut guess)
+</span><span class="boring">        .expect("Failed to read line");
+</span>
+    println!("You guessed: {guess}");
+
+    match guess.cmp(&amp;secret_number) {
+        Ordering::Less =&gt; println!("Too small!"),
+        Ordering::Greater =&gt; println!("Too big!"),
+        Ordering::Equal =&gt; println!("You win!"),
+    }
+}</code></pre>
+<figcaption><a href="#listing-2-4">Nümunə 2-4</a>: İki ədədin müqayisəsindən qaytarıla bilən dəyərlərin emalı</figcaption>
+</figure>
+<p>Əvvəlcə daha bir <code>use</code> bəyanatı əlavə edib standart kitabxanadan
+<code>std::cmp::Ordering</code> adlı tipi əhatə dairəsinə gətiririk. <code>Ordering</code> tipi də
+<em>enum</em>-dur və onun <code>Less</code>, <code>Greater</code> və <code>Equal</code> variantları var. İki dəyəri
+müqayisə etdikdə mümkün olan üç nəticə bunlardır.</p>
+<p>Sonra aşağıya <code>Ordering</code> tipindən istifadə edən beş yeni sətir əlavə edirik.
+<code>cmp</code> metodu iki dəyəri müqayisə edir və müqayisə oluna bilən istənilən şey
+üzərində çağırıla bilər. O, müqayisə etmək istədiyiniz şeyə istinad qəbul edir:
+burada <code>guess</code>-i <code>secret_number</code> ilə müqayisə edir. Sonra <code>use</code> bəyanatı ilə
+əhatə dairəsinə gətirdiyimiz <code>Ordering</code> <em>enum</em>-unun variantlarından birini
+qaytarır. Növbəti addımı müəyyən etmək üçün <a href="ch06-02-match.html"><code>match</code></a><!-- ignore -->
+ifadəsindən istifadə edirik. Bu ifadə <code>cmp</code>-nin <code>guess</code> və <code>secret_number</code>
+dəyərləri ilə çağırılması nəticəsində <code>Ordering</code>-in hansı variantının
+qaytarıldığına baxır.</p>
+<p><code>match</code> ifadəsi <em>qollardan</em> (arms) ibarətdir. Qolda uyğunluğu yoxlanılacaq
+<em>şablon</em> və <code>match</code>-ə verilən dəyər həmin şablona uyğun gəldikdə icra olunacaq
+kod olur. Rust <code>match</code>-ə verilən dəyəri götürür və növbə ilə hər qolun
+şablonuna baxır. Şablonlar və <code>match</code> konstruksiyası Rust-ın güclü
+xüsusiyyətləridir: onlar kodunuzun qarşılaşa biləcəyi müxtəlif vəziyyətləri
+ifadə etməyə imkan verir və onların hamısını emal etdiyinizə əmin olur. Bu
+xüsusiyyətlər müvafiq olaraq 6-cı və 19-cu fəsillərdə ətraflı izah olunacaq.</p>
+<p>Burada istifadə etdiyimiz <code>match</code> ifadəsi üzərində bir nümunəyə baxaq. Tutaq
+ki, istifadəçi 50 təxmin edib, bu dəfə təsadüfi generasiya olunmuş gizli ədəd
+isə 38-dir.</p>
+<p>Kod 50-ni 38 ilə müqayisə etdikdə <code>cmp</code> metodu <code>Ordering::Greater</code> qaytaracaq,
+çünki 50 ədədi 38-dən böyükdür. <code>match</code> ifadəsi <code>Ordering::Greater</code> dəyərini
+alır və hər qolun şablonunu yoxlamağa başlayır. O, birinci qolun şablonuna,
+<code>Ordering::Less</code>-ə baxır və görür ki, <code>Ordering::Greater</code> dəyəri
+<code>Ordering::Less</code>-ə uyğun gəlmir. Ona görə də həmin qoldakı kodu nəzərə almır və
+növbəti qola keçir. Növbəti qolun şablonu <code>Ordering::Greater</code>-dir və bu şablon
+<code>Ordering::Greater</code>-ə <em>həqiqətən</em> uyğun gəlir! Həmin qoldakı kod icra olunacaq
+və ekrana <code>Too big!</code> çıxaracaq. <code>match</code> ifadəsi ilk uğurlu uyğunluqdan sonra
+bitir, ona görə də bu ssenaridə sonuncu qola baxmayacaq.</p>
+<p>Lakin Nümunə 2-4-dəki kod hələ kompilyasiya olunmayacaq. Gəlin yoxlayaq:</p>
+<!--
+The error numbers in this output should be that of the code **WITHOUT** the
+anchor or snip comments
+-->
+<pre><code class="language-console">$ cargo build
+   Compiling libc v0.2.186
+   Compiling getrandom v0.4.3
+   Compiling rand_core v0.10.1
+   Compiling cfg-if v1.0.0
+   Compiling chacha20 v0.10.1
+   Compiling rand v0.10.1
+   Compiling guessing_game v0.1.0 (file:///projects/guessing_game)
+error[E0308]: mismatched types
+  --&gt; src/main.rs:23:21
+   |
+23 |     match guess.cmp(&amp;secret_number) {
+   |                 --- ^^^^^^^^^^^^^^ expected `&amp;String`, found `&amp;{integer}`
+   |                 |
+   |                 arguments to this method are incorrect
+   |
+   = note: expected reference `&amp;String`
+              found reference `&amp;{integer}`
+note: method defined here
+  --&gt; /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/cmp.rs:1012:7
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `guessing_game` (bin "guessing_game") due to 1 previous error
+</code></pre>
+<p>Xəta mesajının əsas hissəsi deyir ki, <em>tiplər uyğun gəlmir</em>. Rust-ın güclü, statik tip sistemi var. Bununla belə, Rust-da tip
+çıxarışı (type inference) da var. <code>let mut guess = String::new()</code> yazdıqda Rust
+<code>guess</code>-in <code>String</code> olmalı olduğunu özü müəyyən edə bildi və bizi tipi yazmağa
+məcbur etmədi. <code>secret_number</code> isə ədəd tipidir. Rust-ın bir neçə ədəd tipi 1
+ilə 100 arasında dəyər saxlaya bilər: 32 bitlik ədəd olan <code>i32</code>, işarəsiz
+(unsigned) 32 bitlik ədəd olan <code>u32</code>, 64 bitlik ədəd olan <code>i64</code> və başqaları.
+Başqa göstəriş verilmədikdə Rust <code>i32</code> seçir. Başqa yerdə Rust-ın fərqli ədəd
+tipi müəyyən etməsinə səbəb olacaq tip məlumatı əlavə etməsəniz,
+<code>secret_number</code>-in tipi <code>i32</code> olacaq. Xətanın səbəbi Rust-ın sətirlə ədəd
+tipini müqayisə edə bilməməsidir.</p>
+<p>Nəticədə proqramın <em>input</em> kimi oxuduğu <code>String</code>-i ədəd tipinə çevirmək
+istəyirik ki, onu gizli ədədlə ədəd kimi müqayisə edə bilək. Bunun üçün <code>main</code>
+funksiyasının gövdəsinə bu sətri əlavə edirik:</p>
+<p><span class="filename">Fayl adı: src/main.rs</span></p>
+<pre><code class="language-rust ignore"><span class="boring">use std::cmp::Ordering;
+</span><span class="boring">use std::io;
+</span><span class="boring">
+</span><span class="boring">use rand::prelude::*;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    println!("Guess the number!");
+</span><span class="boring">
+</span><span class="boring">    let secret_number = rand::rng().random_range(1..=100);
+</span><span class="boring">
+</span><span class="boring">    println!("The secret number is: {secret_number}");
+</span><span class="boring">
+</span><span class="boring">    println!("Please input your guess.");
+</span><span class="boring">
+</span>    // --ixtisar--
+
+    let mut guess = String::new();
+
+    io::stdin()
+        .read_line(&amp;mut guess)
+        .expect("Failed to read line");
+
+    let guess: u32 = guess.trim().parse().expect("Please type a number!");
+
+    println!("You guessed: {guess}");
+
+    match guess.cmp(&amp;secret_number) {
+        Ordering::Less =&gt; println!("Too small!"),
+        Ordering::Greater =&gt; println!("Too big!"),
+        Ordering::Equal =&gt; println!("You win!"),
+    }
+<span class="boring">}</span></code></pre>
+<p>Həmin sətir budur:</p>
+<pre><code class="language-rust ignore">let guess: u32 = guess.trim().parse().expect("Please type a number!");</code></pre>
+<p><code>guess</code> adlı dəyişən yaradırıq. Bəs proqramda artıq <code>guess</code> adlı dəyişən
+yoxdurmu? Var, amma Rust bizə <code>guess</code>-in əvvəlki dəyərini yeni dəyərlə “kölgədə
+qoymağa” imkan verir. Bu, <em>shadowing</em> (kölgələmə) adlanır. <em>Shadowing</em> sayəsində
+iki ayrı dəyişən, məsələn, <code>guess_str</code> və <code>guess</code> yaratmaq məcburiyyətində
+qalmırıq və <code>guess</code> adından təkrar istifadə edə bilirik. Bunu
+<a href="ch03-01-variables-and-mutability.html#shadowing">3-cü fəsildə</a><!-- ignore --> daha ətraflı izah edəcəyik. Hələlik
+bilin ki, bu imkandan çox vaxt dəyəri bir tipdən başqa tipə çevirmək istədikdə
+istifadə olunur.</p>
+<p>Bu yeni dəyişəni <code>guess.trim().parse()</code> ifadəsinə bağlayırıq. İfadədəki
+<code>guess</code> daxil edilən məlumatı sətir kimi saxlayan ilkin <code>guess</code> dəyişənidir.
+<code>String</code> instansiyası üzərində çağırılan <code>trim</code> metodu əvvəldəki və sondakı
+bütün boşluq simvollarını silir. Sətri yalnız ədədi data saxlaya bilən <code>u32</code>-yə
+çevirməzdən əvvəl bunu etməliyik. İstifadəçi təxminini daxil etmək və
+<code>read_line</code>-ı tamamlamaq üçün <kbd>enter</kbd> düyməsini basmalıdır. Bu da
+sətrə yeni sətir simvolu əlavə edir. Məsələn, istifadəçi <kbd>5</kbd> yazıb
+<kbd>enter</kbd> basırsa, <code>guess</code> belə görünür: <code>5\n</code>. <code>\n</code> “yeni sətir”
+deməkdir. (Windows-da <kbd>enter</kbd> basdıqda karetka qayıdışı (carriage
+return) və yeni sətir simvolu, <code>\r\n</code> əlavə olunur.) <code>trim</code> metodu <code>\n</code> və ya
+<code>\r\n</code> simvollarını silir və nəticədə yalnız <code>5</code> qalır.</p>
+<p><a href="../std/primitive.str.html#method.parse">Sətirlərin <code>parse</code> metodu</a><!-- ignore --> sətri başqa tipə çevirir.
+Burada ondan sətri ədədə çevirmək üçün istifadə edirik. <code>let guess: u32</code>
+yazaraq Rust-a istədiyimiz dəqiq ədəd tipini bildirməliyik. <code>guess</code>-dən sonrakı
+iki nöqtə (<code>:</code>) Rust-a dəyişənin tipini annotasiya edəcəyimizi bildirir.
+Rust-ın bir neçə hazır ədəd tipi var; burada gördüyünüz <code>u32</code> işarəsiz, 32
+bitlik tam ədəddir. Kiçik müsbət ədəd üçün bu, yaxşı defolt seçimdir. Digər
+ədəd tiplərini <a href="ch03-02-data-types.html#integer-types">3-cü fəsildə</a><!-- ignore --> öyrənəcəksiniz.</p>
+<p>Bundan əlavə, bu nümunə proqramdakı <code>u32</code> annotasiyası və <code>secret_number</code> ilə
+müqayisə o deməkdir ki, Rust <code>secret_number</code>-in də <code>u32</code> olmalı olduğunu
+müəyyən edəcək. Beləliklə, indi müqayisə eyni tipli iki dəyər arasında
+aparılacaq!</p>
+<p><code>parse</code> metodu yalnız məntiqi olaraq ədədə çevrilə bilən simvollar üzərində
+işləyir, ona görə də asanlıqla xətaya səbəb ola bilər. Məsələn, sətirdə <code>A👍%</code>
+olsaydı, onu ədədə çevirmək mümkün olmazdı. Uğursuz ola biləcəyi üçün <code>parse</code>
+metodu da, <code>read_line</code> metodu kimi, <code>Result</code> tipi qaytarır (bunu əvvəl
+<a href="#result-ilə-mümkün-xətaların-emalı">“<code>Result</code> ilə mümkün xətaların emalı”</a><!-- ignore -->
+bölməsində müzakirə etmişdik). Bu <code>Result</code>-ı da eyni şəkildə, yenə <code>expect</code>
+metodundan istifadə edərək emal edəcəyik. <code>parse</code> sətirdən ədəd yarada
+bilmədiyi üçün <code>Result</code>-ın <code>Err</code> variantını qaytarsa, <code>expect</code> çağırışı oyunu
+çökdürəcək və ona verdiyimiz mesajı ekrana çıxaracaq. <code>parse</code> sətri uğurla
+ədədə çevirə bilsə, <code>Result</code>-ın <code>Ok</code> variantını qaytaracaq, <code>expect</code> isə <code>Ok</code>
+dəyərindən bizə lazım olan ədədi qaytaracaq.</p>
+<p>İndi proqramı işə salaq:</p>
+<!-- manual-regeneration
+cd listings/ch02-guessing-game-tutorial/no-listing-03-convert-string-to-number/
+touch src/main.rs
+cargo run
+  76
+-->
+<pre><code class="language-console">$ cargo run
+   Compiling guessing_game v0.1.0 (file:///projects/guessing_game)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.26s
+     Running `target/debug/guessing_game`
+Guess the number!
+The secret number is: 58
+Please input your guess.
+  76
+You guessed: 76
+Too big!
+</code></pre>
+<p>Əla! Təxmindən əvvəl boşluqlar əlavə olunsa da, proqram yenə də istifadəçinin
+76 təxmin etdiyini başa düşdü. Müxtəlif <em>input</em>-larda proqramın davranışını
+yoxlamaq üçün onu bir neçə dəfə işə salın: ədədi düzgün tapın, çox böyük ədəd
+deyin və çox kiçik ədəd deyin.</p>
+<p>Oyunun böyük hissəsi artıq işləyir, amma istifadəçi yalnız bir dəfə təxmin edə
+bilir. Gəlin dövr (loop) əlavə edərək bunu dəyişək!</p>
+<h2 id="dövr-ilə-bir-neçə-təxminə-imkan-vermək"><a class="header" href="#dövr-ilə-bir-neçə-təxminə-imkan-vermək">Dövr ilə bir neçə təxminə imkan vermək</a></h2>
+<p><code>loop</code> açar sözü (keyword) sonsuz dövr yaradır. İstifadəçilərə ədədi tapmağa
+daha çox şans vermək üçün dövr əlavə edəcəyik:</p>
+<p><span class="filename">Fayl adı: src/main.rs</span></p>
+<pre><code class="language-rust ignore"><span class="boring">use std::cmp::Ordering;
+</span><span class="boring">use std::io;
+</span><span class="boring">
+</span><span class="boring">use rand::prelude::*;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    println!("Guess the number!");
+</span><span class="boring">
+</span><span class="boring">    let secret_number = rand::rng().random_range(1..=100);
+</span><span class="boring">
+</span>    // --ixtisar--
+
+    println!("The secret number is: {secret_number}");
+
+    loop {
+        println!("Please input your guess.");
+
+        // --ixtisar--
+
+<span class="boring">
+</span><span class="boring">        let mut guess = String::new();
+</span><span class="boring">
+</span><span class="boring">        io::stdin()
+</span><span class="boring">            .read_line(&amp;mut guess)
+</span><span class="boring">            .expect("Failed to read line");
+</span><span class="boring">
+</span><span class="boring">        let guess: u32 = guess.trim().parse().expect("Please type a number!");
+</span><span class="boring">
+</span><span class="boring">        println!("You guessed: {guess}");
+</span><span class="boring">
+</span>        match guess.cmp(&amp;secret_number) {
+            Ordering::Less =&gt; println!("Too small!"),
+            Ordering::Greater =&gt; println!("Too big!"),
+            Ordering::Equal =&gt; println!("You win!"),
+        }
+    }
+}</code></pre>
+<p>Gördüyünüz kimi, təxmin sorğusundan başlayaraq hər şeyi dövrün içinə keçirdik.
+Dövrün içindəki sətirlərin hər birini dörd boşluq daha içəri çəkməyi unutmayın
+və proqramı yenidən işə salın. Proqram indi sonsuza qədər yeni təxmin
+istəyəcək və bu, əslində yeni problem yaradır. Deyəsən, istifadəçi oyundan çıxa
+bilmir!</p>
+<p>İstifadəçi həmişə <kbd>ctrl</kbd>-<kbd>C</kbd> klaviatura qısayolu ilə
+proqramı dayandıra bilər. Amma bu doymaq bilməyən canavardan qurtulmağın başqa
+yolu da var. <a href="#təxmini-gizli-ədədlə-müqayisə-etmək">“Təxmini gizli ədədlə müqayisə etmək”</a><!-- ignore -->
+bölməsində <code>parse</code>-dan danışarkən qeyd etdiyimiz kimi, istifadəçi ədəd olmayan
+cavab daxil etsə, proqram çökəcək. İstifadəçiyə oyundan çıxmaq imkanı vermək
+üçün bundan yararlana bilərik:</p>
+<!-- manual-regeneration
+cd listings/ch02-guessing-game-tutorial/no-listing-04-looping/
+touch src/main.rs
+cargo run
+(too small guess)
+(too big guess)
+(correct guess)
+quit
+-->
+<pre><code class="language-console">$ cargo run
+   Compiling guessing_game v0.1.0 (file:///projects/guessing_game)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.23s
+     Running `target/debug/guessing_game`
+Guess the number!
+The secret number is: 59
+Please input your guess.
+45
+You guessed: 45
+Too small!
+Please input your guess.
+60
+You guessed: 60
+Too big!
+Please input your guess.
+59
+You guessed: 59
+You win!
+Please input your guess.
+quit
+
+thread 'main' (6694925) panicked at src/main.rs:28:47:
+Please type a number!: ParseIntError { kind: InvalidDigit }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</code></pre>
+<p><code>quit</code> yazdıqda oyun bitir, amma gördüyünüz kimi, ədəd olmayan istənilən başqa
+<em>input</em> da eyni nəticəni verir. Bunu ən azı ideal hesab etmək olmaz; biz
+istəyirik ki, düzgün ədəd tapıldıqda da oyun dayansın.</p>
+<h3 id="düzgün-təxmindən-sonra-oyundan-çıxmaq"><a class="header" href="#düzgün-təxmindən-sonra-oyundan-çıxmaq">Düzgün təxmindən sonra oyundan çıxmaq</a></h3>
+<p>İstifadəçi qalib gəldikdə oyunun bitməsi üçün <code>break</code> bəyanatı əlavə edək:</p>
+<p><span class="filename">Fayl adı: src/main.rs</span></p>
+<pre><code class="language-rust ignore"><span class="boring">use std::cmp::Ordering;
+</span><span class="boring">use std::io;
+</span><span class="boring">
+</span><span class="boring">use rand::prelude::*;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    println!("Guess the number!");
+</span><span class="boring">
+</span><span class="boring">    let secret_number = rand::rng().random_range(1..=100);
+</span><span class="boring">
+</span><span class="boring">    println!("The secret number is: {secret_number}");
+</span><span class="boring">
+</span><span class="boring">    loop {
+</span><span class="boring">        println!("Please input your guess.");
+</span><span class="boring">
+</span><span class="boring">        let mut guess = String::new();
+</span><span class="boring">
+</span><span class="boring">        io::stdin()
+</span><span class="boring">            .read_line(&amp;mut guess)
+</span><span class="boring">            .expect("Failed to read line");
+</span><span class="boring">
+</span><span class="boring">        let guess: u32 = guess.trim().parse().expect("Please type a number!");
+</span><span class="boring">
+</span><span class="boring">        println!("You guessed: {guess}");
+</span><span class="boring">
+</span>        // --ixtisar--
+
+        match guess.cmp(&amp;secret_number) {
+            Ordering::Less =&gt; println!("Too small!"),
+            Ordering::Greater =&gt; println!("Too big!"),
+            Ordering::Equal =&gt; {
+                println!("You win!");
+                break;
+            }
+        }
+    }
+}</code></pre>
+<p><code>You win!</code> sətrindən sonra <code>break</code> sətrini əlavə etdikdə istifadəçi gizli ədədi
+düzgün tapanda proqram dövrdən çıxır. Dövrdən çıxmaq həm də proqramdan çıxmaq
+deməkdir, çünki dövr <code>main</code> funksiyasının son hissəsidir.</p>
+<h3 id="yanlış-input-un-emalı"><a class="header" href="#yanlış-input-un-emalı">Yanlış input-un emalı</a></h3>
+<p>Oyunun davranışını daha da yaxşılaşdıraq: istifadəçi ədəd olmayan bir şey
+daxil etdikdə proqram çökməsin, oyun bu <em>input</em>-u nəzərə almasın və istifadəçi
+təxmin etməyə davam edə bilsin. Bunun üçün <code>guess</code>-in <code>String</code>-dən <code>u32</code>-yə
+çevrildiyi sətri Nümunə 2-5-də göstərildiyi kimi dəyişək.</p>
+<figure class="listing" id="listing-2-5">
+<span class="file-name">Fayl: src/main.rs</span>
+<pre><code class="language-rust ignore"><span class="boring">use std::cmp::Ordering;
+</span><span class="boring">use std::io;
+</span><span class="boring">
+</span><span class="boring">use rand::prelude::*;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    println!("Guess the number!");
+</span><span class="boring">
+</span><span class="boring">    let secret_number = rand::rng().random_range(1..=100);
+</span><span class="boring">
+</span><span class="boring">    println!("The secret number is: {secret_number}");
+</span><span class="boring">
+</span><span class="boring">    loop {
+</span><span class="boring">        println!("Please input your guess.");
+</span><span class="boring">
+</span><span class="boring">        let mut guess = String::new();
+</span><span class="boring">
+</span>        // --ixtisar--
+
+        io::stdin()
+            .read_line(&amp;mut guess)
+            .expect("Failed to read line");
+
+        let guess: u32 = match guess.trim().parse() {
+            Ok(num) =&gt; num,
+            Err(_) =&gt; continue,
+        };
+
+        println!("You guessed: {guess}");
+
+        // --ixtisar--
+<span class="boring">
+</span><span class="boring">        match guess.cmp(&amp;secret_number) {
+</span><span class="boring">            Ordering::Less =&gt; println!("Too small!"),
+</span><span class="boring">            Ordering::Greater =&gt; println!("Too big!"),
+</span><span class="boring">            Ordering::Equal =&gt; {
+</span><span class="boring">                println!("You win!");
+</span><span class="boring">                break;
+</span><span class="boring">            }
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-2-5">Nümunə 2-5</a>: Ədəd olmayan təxmini nəzərə almayıb proqramı çökdürmək əvəzinə yeni təxmin istəmək</figcaption>
+</figure>
+<p>Xəta baş verəndə proqramı çökdürmək əvəzinə xətanı emal etmək üçün <code>expect</code>
+çağırışını <code>match</code> ifadəsi ilə əvəz edirik. Xatırlayın ki, <code>parse</code> <code>Result</code>
+tipi qaytarır, <code>Result</code> isə <code>Ok</code> və <code>Err</code> variantları olan <em>enum</em>-dur. Burada
+<code>cmp</code> metodunun qaytardığı <code>Ordering</code> nəticəsi ilə etdiyimiz kimi, <code>match</code>
+ifadəsindən istifadə edirik.</p>
+<p><code>parse</code> sətri uğurla ədədə çevirə bilsə, alınan ədədi saxlayan <code>Ok</code> dəyəri
+qaytaracaq. Həmin <code>Ok</code> dəyəri birinci qolun şablonuna uyğun gələcək və <code>match</code>
+ifadəsi sadəcə <code>parse</code>-ın yaratdığı və <code>Ok</code> dəyərinin içinə qoyduğu <code>num</code>
+dəyərini qaytaracaq. Həmin ədəd məhz istədiyimiz yerə, yaratdığımız yeni
+<code>guess</code> dəyişəninə düşəcək.</p>
+<p><code>parse</code> sətri ədədə çevirə <em>bilməsə</em>, xəta haqqında daha çox məlumat saxlayan
+<code>Err</code> dəyəri qaytaracaq. <code>Err</code> dəyəri birinci <code>match</code> qolundakı <code>Ok(num)</code>
+şablonuna uyğun gəlmir, amma ikinci qoldakı <code>Err(_)</code> şablonuna uyğun gəlir.
+Alt xətt, <code>_</code>, hər şeyə uyğun gələn dəyərdir; bu nümunədə deyirik ki, içində
+hansı məlumat olmasından asılı olmayaraq, bütün <code>Err</code> dəyərlərinə uyğun gəlmək
+istəyirik. Beləliklə, proqram ikinci qolun kodunu, <code>continue</code>-nu icra edəcək.
+Bu, proqrama <code>loop</code>-un növbəti iterasiyasına keçməyi və yeni təxmin istəməyi
+bildirir. Deməli, proqram əslində <code>parse</code>-ın qarşılaşa biləcəyi bütün xətaları
+nəzərə almır!</p>
+<p>İndi proqramdakı hər şey gözlənildiyi kimi işləməlidir. Gəlin yoxlayaq:</p>
+<!-- manual-regeneration
+cd listings/ch02-guessing-game-tutorial/listing-02-05/
+cargo run
+(too small guess)
+(too big guess)
+foo
+(correct guess)
+-->
+<pre><code class="language-console">$ cargo run
+   Compiling guessing_game v0.1.0 (file:///projects/guessing_game)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.13s
+     Running `target/debug/guessing_game`
+Guess the number!
+The secret number is: 61
+Please input your guess.
+10
+You guessed: 10
+Too small!
+Please input your guess.
+99
+You guessed: 99
+Too big!
+Please input your guess.
+foo
+Please input your guess.
+61
+You guessed: 61
+You win!
+</code></pre>
+<p>Möhtəşəm! Son kiçik bir düzəlişlə ədəd tapma oyununu bitirəcəyik. Xatırlayın
+ki, proqram hələ də gizli ədədi ekrana çıxarır. Bu, test üçün yaxşı idi, amma
+oyunu korlayır. Gizli ədədi çıxaran <code>println!</code>-i silək. Nümunə 2-6-da son kod
+göstərilib.</p>
+<figure class="listing" id="listing-2-6">
+<span class="file-name">Fayl: src/main.rs</span>
+<pre><code class="language-rust ignore">use std::cmp::Ordering;
+use std::io;
+
+use rand::prelude::*;
+
+fn main() {
+    println!("Guess the number!");
+
+    let secret_number = rand::rng().random_range(1..=100);
+
+    loop {
+        println!("Please input your guess.");
+
+        let mut guess = String::new();
+
+        io::stdin()
+            .read_line(&amp;mut guess)
+            .expect("Failed to read line");
+
+        let guess: u32 = match guess.trim().parse() {
+            Ok(num) =&gt; num,
+            Err(_) =&gt; continue,
+        };
+
+        println!("You guessed: {guess}");
+
+        match guess.cmp(&amp;secret_number) {
+            Ordering::Less =&gt; println!("Too small!"),
+            Ordering::Greater =&gt; println!("Too big!"),
+            Ordering::Equal =&gt; {
+                println!("You win!");
+                break;
+            }
+        }
+    }
+}</code></pre>
+<figcaption><a href="#listing-2-6">Nümunə 2-6</a>: Ədəd tapma oyununun tam kodu</figcaption>
+</figure>
+<p>Bu mərhələdə ədəd tapma oyununu uğurla yaratdınız. Təbriklər!</p>
+<h2 id="xülasə"><a class="header" href="#xülasə">Xülasə</a></h2>
+<p>Bu layihə sizi praktik yolla bir çox yeni Rust anlayışı ilə tanış etdi: <code>let</code>,
+<code>match</code>, funksiyalar, xarici <em>crate</em>-lərdən istifadə və s. Növbəti bir neçə
+fəsildə bu anlayışları daha ətraflı öyrənəcəksiniz. 3-cü fəsil dəyişənlər, data
+tipləri və funksiyalar kimi əksər proqramlaşdırma dillərində olan anlayışları
+əhatə edir və onlardan Rust-da necə istifadə olunduğunu göstərir. 4-cü fəsil
+Rust-ı digər dillərdən fərqləndirən xüsusiyyəti, <em>ownership</em>-i (sahiblik)
+araşdırır. 5-ci fəsildə strukturlar (struct) və metod sintaksisi müzakirə
+olunur, 6-cı fəsil isə <em>enum</em>-ların necə işlədiyini izah edir.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch01-03-hello-cargo.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch03-00-common-programming-concepts.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch01-03-hello-cargo.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch03-00-common-programming-concepts.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>
