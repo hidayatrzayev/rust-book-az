@@ -69,4 +69,4 @@ in the _src/bin_ directory: Each file will be a separate binary crate.
 
 [basics]: ch01-02-hello-world.html#rust-proqramının-əsasları
 [modules]: ch07-02-defining-modules-to-control-scope-and-privacy.html
-[rand]: ch02-00-guessing-game-tutorial.html#generating-a-random-number
+[rand]: ch02-00-guessing-game-tutorial.html#təsadüfi-ədəd-generasiya-etmək

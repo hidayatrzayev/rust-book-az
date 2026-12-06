@@ -16,7 +16,7 @@ fn main() {
         let mut guess = String::new();
 
         // ANCHOR: here
-        // --snip--
+        // --ixtisar--
 
         io::stdin()
             .read_line(&mut guess)
@@ -31,7 +31,7 @@ fn main() {
 
         println!("You guessed: {guess}");
 
-        // --snip--
+        // --ixtisar--
         // ANCHOR_END: here
 
         match guess.cmp(&secret_number) {

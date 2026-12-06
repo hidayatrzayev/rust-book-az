@@ -13,7 +13,7 @@ fn main() {
     println!("Please input your guess.");
 
     // ANCHOR: here
-    // --snip--
+    // --ixtisar--
 
     let mut guess = String::new();
 

@@ -9,14 +9,14 @@ fn main() {
     let secret_number = rand::rng().random_range(1..=100);
 
     // ANCHOR: here
-    // --snip--
+    // --ixtisar--
 
     println!("The secret number is: {secret_number}");
 
     loop {
         println!("Please input your guess.");
 
-        // --snip--
+        // --ixtisar--
 
         // ANCHOR_END: here
 

@@ -208,3 +208,27 @@ Hər ingilis texniki termininin **bir** Azərbaycanca qarşılığı var və bü
 | garbage collector | zibil toplayıcı | 4-cü fəsil: *zibil toplayıcı (garbage collector)*. Alternativlər: *zibil yığan*; ingiliscə saxlamaq (*garbage collector*, GC). | təsdiqlənib |
 | garbage collection | zibil toplama | *garbage collector* → *zibil toplayıcı* ilə uyğundur. Alternativlər: *zibil yığma*; ingiliscə saxlamaq. | təsdiqlənib |
 | data | data | [gündəlik] *data strukturu* ilə uyğundur; şəkilçi: *datanı*, *datanın*, *dataya*. *verilənlər* işlədilmir. | təsdiqlənib |
+| input | —saxlanılır— (daxil edilən məlumat) | 2-ci fəsil. *output* ilə uyğun: mümkün olduqda təsviri ifadə (*istifadəçinin daxil etdiyi məlumat*), texniki mənada ingiliscə: *standart input*, *input*-u, *input*-lar. *giriş* işlədilmir (*giriş nöqtəsi* = entry point). Alternativlər: *daxiletmə*, *giriş*. | təklif |
+| prelude | —saxlanılır— (avtomatik import olunanlar) | 2-ci fəsil: standart kitabxananın və ya crate-in `prelude`-u. Alternativlər: *ön yükləmə*, *ilkin dəst*. | təklif |
+| instance | instansiya | 2-ci fəsil: *`String`-in yeni instansiyası*. *nümunə* listing üçündür. Alternativlər: *nüsxə* (kitab dili), *ekzemplyar* (rus kalkası), *obyekt* (OOP *object* ilə qarışır). | təklif |
+| handle | —saxlanılır— (tutacaq) | 2-ci fəsil: *standart input handle*. Alternativlər: *deskriptor* (texniki cəhətdən başqa anlayış), *tutacaq* (tək işlənəndə qəribə səslənir). | təklif |
+| handle (an error, input) | emal etmək | [gündəlik] *xətanı emal etmək*, *xətaların emalı*, *input-u emal etmək* (process). Alternativlər: *idarə etmək*, *handle etmək*. | təklif |
+| arm | qol | 2-ci, 6-cı fəsil: `match` ifadəsinin qolu (*match arm*). *budaq* branch üçündür. Alternativ: *hal*. | təklif |
+| placeholder | —saxlanılır— (yer tutucu) | 2-ci fəsil: `println!`-dəki `{}`; *placeholder*-lər. Alternativ: *yer tutucu* (Azərbaycanca). | təklif |
+| registry | reyestr | 2-ci fəsil: Crates.io reyestri. | təklif |
+| Semantic Versioning | Semantik Versiyalaşdırma | 2-ci fəsil: standartın adı; qısa forması *SemVer* dəyişmir. *semantic version* → *semantik versiya*. | təklif |
+| patch release | düzəliş (patch) versiyası | 2-ci fəsil. Alternativ: *patch versiyası*. | təklif |
+| range | diapazon | [gündəlik] *diapazon ifadəsi* (`1..=100`). Alternativ: *aralıq*. | təklif |
+| type inference | tip çıxarışı | 2-ci fəsil. Fel: *Rust tipi özü müəyyən edir*. Alternativ: *tipin avtomatik müəyyən edilməsi*. | təklif |
+| unsigned | işarəsiz | 2-ci, 3-cü fəsil: *işarəsiz tam ədəd*; *signed* → *işarəli*. | təklif |
+| annotation | annotasiya | [gündəlik] *tip annotasiyası*; fel: *annotasiya etmək*. | təklif |
+| iteration | iterasiya | [gündəlik] *dövrün növbəti iterasiyası*. Alternativ: *addım*. | təklif |
+| whitespace | boşluq simvolu | [gündəlik] *boşluq simvolları*. | təklif |
+| newline | yeni sətir simvolu | [gündəlik] `\n`. | təklif |
+| carriage return | karetka qayıdışı | `\r`. Alternativ: ingiliscə saxlamaq. | təklif |
+| crash | çökmək | [gündəlik] *proqram çökür*, *proqramı çökdürmək*. Alternativ: *crash olmaq*. | təklif |
+| bind | bağlamaq | [gündəlik] *dəyişəni dəyərə bağlamaq*. | təklif |
+| call (a function) | çağırmaq | [gündəlik] isim: *çağırış*. | təklif |
+| import | —saxlanılır— | Proqramçı dili: *import etmək*, *import olunmuş*. Alternativ: *idxal etmək* (kitab dili). | təklif |
+| seed | başlanğıc dəyəri | 2-ci fəsil: təsadüfi ədəd generatorunun *başlanğıc dəyəri (seed)*. | təklif |
+| snip (`// --snip--`) | `// --ixtisar--` | Kod nümunələrində buraxılmış hissəni göstərən şərh. Alternativlər: `// --qısaldılıb--`, `// ...`, ingiliscə saxlamaq. | təklif |

@@ -186,7 +186,7 @@ The error says we’re not allowed to mutate a variable’s type:
 Now that we’ve explored how variables work, let’s look at more data types they
 can have.
 
-[comparing-the-guess-to-the-secret-number]: ch02-00-guessing-game-tutorial.html#comparing-the-guess-to-the-secret-number
+[comparing-the-guess-to-the-secret-number]: ch02-00-guessing-game-tutorial.html#təxmini-gizli-ədədlə-müqayisə-etmək
 [data-types]: ch03-02-data-types.html#data-types
-[storing-values-with-variables]: ch02-00-guessing-game-tutorial.html#storing-values-with-variables
+[storing-values-with-variables]: ch02-00-guessing-game-tutorial.html#dəyərləri-dəyişənlərdə-saxlamaq
 [const-eval]: ../reference/const_eval.html

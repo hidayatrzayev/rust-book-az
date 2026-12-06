@@ -5,7 +5,7 @@ use std::io;
 use rand::prelude::*;
 
 fn main() {
-    // --snip--
+    // --ixtisar--
     // ANCHOR_END: here
     println!("Guess the number!");
 
