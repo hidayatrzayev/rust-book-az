@@ -22,12 +22,15 @@ you: final look → more remarks + /apply again, or Approve
    https://github.com/apps/claude). The action uses it for its OIDC login.
 3. Repo → Settings → Actions → General → Workflow permissions: **Read and write**, and tick
    **Allow GitHub Actions to create and approve pull requests**.
+4. Repo → Settings → Pages → Source: **Deploy from a branch**, `gh-pages` / root (after the first CI run on
+   `main` has created the branch). CI writes it with `tools/pages_deploy.sh`: `main` at the root, PR previews under `pr/<file>/`.
 
 ## Daily use
 
 | You want to | Do |
 | --- | --- |
 | Start the next subchapter | `gh workflow run translate.yml -f file=ch02-00-guessing-game-tutorial.md` (or the Actions tab) |
+| See the PR as it will look deployed | Open the `🔎 Önizləmə` link CI comments on the PR (updated on every CI run; removed after merge/close) |
 | Agree with a reviewer remark | 👍 on it |
 | Keep the translation as is | 👎 on it |
 | Agree, but differently | Reply in the thread with what you want; your note wins |

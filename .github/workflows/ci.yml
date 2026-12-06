@@ -3,6 +3,11 @@ on:
   push: # covers branches of this repo, incl. PR branches (pull_request runs from bot PRs need manual approval)
   workflow_dispatch: # agents dispatch CI for their branches (pushes made with GITHUB_TOKEN don't trigger `push`)
 
+# Pages is served from the gh-pages branch (tools/pages_deploy.sh): main at the root, PR previews under pr/<branch>/
+permissions:
+  contents: write       # push gh-pages
+  pull-requests: write  # preview link comment
+
 env:
   MDBOOK_VERSION: 0.5.1
 
@@ -57,25 +62,40 @@ jobs:
         run: python tools/glossary.py appendix | diff - rustbook-az/src/appendix-08-glossary.md
 
       - name: Build book
+        id: build
+        if: always()
         run: mdbook build rustbook-az
 
-      - name: Upload Pages artifact
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: rustbook-az/book
+      # GitHub Pages serves the gh-pages branch: main at the root, PR previews under pr/<branch>/.
+      - name: Deploy to GitHub Pages
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: tools/pages_deploy.sh main rustbook-az/book
 
-  deploy:
-    name: Deploy to GitHub Pages
-    needs: check
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      # Preview of an open PR's branch, even when a check above failed, as long as the book built.
+      - name: Deploy PR preview
+        if: always() && steps.build.outcome == 'success' && github.ref != 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          pr=$(gh pr list --head "$BRANCH" --state open --json number -q '.[0].number')
+          if [ -z "$pr" ]; then echo "no open PR for $BRANCH: no preview"; exit 0; fi
+          name=$(tools/pages_deploy.sh name "$BRANCH")
+          tools/pages_deploy.sh preview "$name" rustbook-az/book
+
+          owner=${GITHUB_REPOSITORY%%/*}; repo=${GITHUB_REPOSITORY#*/}
+          base="https://${owner,,}.github.io/$repo/pr/$name/"
+          page="$base"
+          [ -f "rustbook-az/src/${BRANCH#translate/}.md" ] && page="$base${BRANCH#translate/}.html"
+          marker='<!-- pr-preview -->'
+          body=$(printf '%s\n🔎 **Önizləmə:** %s\n\nBütün kitab: %s · commit `%s` · Pages-in yenilənməsi 1–2 dəqiqə çəkə bilər.\n' \
+                 "$marker" "$page" "$base" "${GITHUB_SHA::7}")
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$pr/comments" --paginate \
+               -q ".[] | select(.body | startswith(\"$marker\")) | .id" | head -n1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body" > /dev/null
+          else
+            gh pr comment "$pr" --body "$body"
+          fi
